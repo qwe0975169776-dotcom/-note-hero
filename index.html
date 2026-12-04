@@ -45,6 +45,9 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .actor{position:absolute;bottom:13%;width:12%;max-width:104px;transform:translateX(-50%) scale(var(--s,1));transform-origin:50% 100%;transition:left .45s cubic-bezier(.3,1.3,.5,1),transform .45s}
 .actor .bod{transform-origin:50% 100%}
 .actor svg{width:100%;height:auto;display:block;overflow:visible}
+.actor canvas.octoC{width:118%;margin-left:-9%;height:auto;display:block;image-rendering:pixelated}
+.cell .pic canvas.octoC{width:84px;height:auto;image-rendering:pixelated}
+.cell.unknown .pic canvas.octoC{filter:brightness(0) opacity(.25)}
 .shadow{position:absolute;left:10%;right:10%;bottom:-6%;height:10%;border-radius:50%;background:rgba(0,0,0,.18)}
 .monster .bod{filter:none}
 .fx{position:absolute;pointer-events:none;z-index:3}
@@ -1146,9 +1149,10 @@ body.ovopen #scene *{animation-play-state:paused!important}
 const $ = id => document.getElementById(id);
 
 // 版本號：每次更新加 1，畫面上會顯示，方便確認上傳的是最新版
-const VERSION = 27, VERSION_DATE = '2026-12-04';
+const VERSION = 28, VERSION_DATE = '2026-12-04';
 // 更新日誌：每次更新在最上面加一筆（顯示在老師面板）
 const CHANGELOG = [
+  {v:28, date:'2026-12-04', add:['珊瑚海灣的魔王「深海大王」換成新造型：音符大章魚王（頭戴小皇冠、兩隻手舉著音符）。八隻觸手、眼睛、嘴巴、音符都是分開的部件，會各自擺動、眨眼，被打到會抖，生氣時揮得更快，被打倒時縮成一團'], fix:[]},
   {v:27, date:'2026-12-04', add:[], fix:['畫面會嚴重抖動（選角色、冒險地圖、戰鬥時都會）：原因是角色「會發光」的光暈一直重新計算，電腦負擔太大。光暈改成固定的發光外框，看起來幾乎一樣，但不會再卡','開著地圖、商店、選單這些視窗時，先暫停後面戰鬥畫面的動畫，減少抖動']},
   {v:26, date:'2026-11-17', add:['主畫面新增「挑戰模式」，有四種玩法，最高紀錄會跟著帳號存到試算表：節拍快答（音符跟著拍子滑過來，在碰到紅線以前答出來）、限時衝刺（60 秒能答對幾題）、生存模式（三顆愛心，越來越快、越來越長）、魔王挑戰（連續打五個地區的魔王，共用五顆愛心）','答對時，五線譜上的音符會變成同顏色的光球飛向怪獸；一題有好幾個音時，會一顆接一顆飛過去','每種武器有自己的攻擊動作：劍用揮的、法杖舉高轉一圈、迴力鏢和溜溜球往後拉再甩出去、長笛拿到嘴邊吹、小鼓咚咚敲兩下、光線槍舉平瞄準、召喚小龍時雙手舉高','勇者有心情了：等待時會東張西望、蹦一下，想很久會打哈欠；連擊 5 以上會興奮地一直跳，每 5 連擊歡呼一次；怪獸貼到面前或只剩一顆愛心時會緊張冒汗','每種怪獸有自己的動作：史萊姆彈跳、角怪搖擺、魚怪浮在半空中拍魚鰭、雪怪發抖打噴嚏、黑影怪忽大忽小、火焰怪一閃一閃、大魔王跺腳；身邊還會冒出泡泡、雪花、小火苗','怪獸被打中會被壓扁、彈回來再搖幾下；勇氣值快滿（怪獸快輸了）的時候會發抖冒汗','夥伴會一起參與：答對跟著跳、會心一擊翻一圈、每 5 連擊幫忙丟一顆小星星喊「加油！」、答錯會垂頭；快贏的時候跳得特別快','老師面板的「學生資料」多一欄「挑戰紀錄」（要先按一次「更新伺服器程式」）'], fix:['答錯的提示變溫和：畫面不再閃紅、震動變小，勇者不會變紅，改成頭上冒出「？」抓抓頭；正確的按鈕會輕輕跳三下並留著金色外框；提示文字的底色從紅色改成暖黃色','怪獸被打中後馬上講話時，受傷的動作不會再被蓋掉']},
   {v:25, date:'2026-10-30', add:['練習模式的語音換成 AI 人聲（曉臻）：有錄好的音檔就念人聲，沒有就用原本的電腦語音'], fix:['「高音ㄉㄡ」會念成「高音高音兜」，已修正','說明文字裡的注音符號改成「兜、瑞、咪、發、嗦、拉、西」再念']},
@@ -2029,6 +2033,8 @@ function rgApplyMon(P, m, angryBase, browBase, blink){
   P.eyes.forEach(e=>e.setAttribute('transform', blink?'translate(0 -32) scale(1 .12) translate(0 32)':''));
 }
 function rgBind(bod, kind){
+  const oc=bod && bod.querySelector('canvas.octoC');
+  if(oc){ let a=RG.actors.get(bod); if(!a || a.svg!==oc){ a={bod, svg:oc, kind:'mon', octo:true, state:a?a.state:'idle', t0:a?a.t0:0, dur:a?a.dur:0, blinkAt:performance.now()+1200+Math.random()*1500, p:{}, mv:'float', big:true}; RG.actors.set(bod,a) } rgStart(); return a }
   const svg=bod && bod.querySelector('svg.rg'); if(!svg) return null;
   let a=RG.actors.get(bod);
   if(!a || a.svg!==svg){
@@ -2202,6 +2208,7 @@ function rgFrame(now){
     if(!bod.isConnected || !a.svg.isConnected){ RG.actors.delete(bod); return }
     alive=true;
     if(a.dur && now-a.t0>=a.dur){ if(a.state!=='defeat'){ a.state='idle'; a.dur=0 } }
+    if(a.octo){ octoTick(a, now); return }
     if(a.px){ pxTick(a, now); return }
     const P=a.p;
     if(a.kind==='hero'){
@@ -2245,7 +2252,7 @@ function pxWrap(vec, kind){
   return vec.replace(/<svg([^>]*)>/, `<svg$1><g class="pxvec">`).replace(/<\/svg>\s*$/, `</g><image class="pxi" data-px="${id}" x="${f[0]}" y="${f[1]}" width="${f[2]}" height="${f[3]}" preserveAspectRatio="none" image-rendering="optimizeSpeed" style="image-rendering:pixelated"/></svg>`);
 }
 function heroSVG(k){ return pxWrap(heroVec(k),'hero') }
-function monSVG(m, enraged){ return pxWrap(monVec(m, enraged),'mon') }
+function monSVG(m, enraged){ if(m.id==='seaK') return octoHTML(enraged); return pxWrap(monVec(m, enraged),'mon') }
 
 // 把一個（已擺好姿勢的）SVG 元素轉成像素圖，回傳放大 4 倍、邊緣銳利的圖片網址
 let pxImgOK=true;
@@ -2378,6 +2385,65 @@ function pxTick(a, now){
   }
   if(url && a.pxLast!==url){ a.px.setAttribute('href',url); a.pxLast=url }
 }
+
+
+// ================= 版本 28：音符大章魚王（深海大王用 Gemini 畫的拆件圖，各部件各自動） =================
+const OCTO_PARTS=['body','eyeL','eyeR','mouth','cheekL','cheekR','noteL','noteR','tUL','tUR','tR','tL','tDL','tDR','tDM'];
+const OCTO_RIG={"tUL": {"px": 70.0, "py": 243.6, "tx": 53.9, "ty": 13.7}, "tUR": {"px": 48.5, "py": 251.4, "tx": 85.3, "ty": 13.5}, "tR": {"px": 18.7, "py": 141.7, "tx": 256.1, "ty": 45.6}, "tL": {"px": 146.6, "py": 20.6, "tx": 14.8, "ty": 131.8}, "tDL": {"px": 130.7, "py": 16.3, "tx": 54.1, "ty": 224.2}, "tDR": {"px": 43.5, "py": 17.7, "tx": 154.3, "ty": 232.1}, "tDM": {"px": 63.5, "py": 12.5, "tx": 73.7, "ty": 242.9}};
+const OCTO_TENT={tUL:{ax:300,ay:690,dir:-128,ph:0},tUR:{ax:606,ay:690,dir:-52,ph:1.3},tL:{ax:318,ay:722,dir:168,ph:2.1},tR:{ax:586,ay:722,dir:12,ph:3.4},tDL:{ax:372,ay:742,dir:112,ph:4.2},tDM:{ax:452,ay:752,dir:90,ph:5.1},tDR:{ax:534,ay:742,dir:68,ph:.7}};
+const OCTO_NOTE={noteL:{arm:'tUL',hx:62,hy:168},noteR:{arm:'tUR',hx:50,hy:170}};
+const OCTO_IMG={}; let octoLoaded=0, octoStarted=false;
+function octoLoad(){ if(octoStarted) return; octoStarted=true; OCTO_PARTS.forEach(n=>{ const i=new Image(); i.onload=()=>{ octoLoaded++ }; i.src='octo/'+n+'.png?v='+VERSION; OCTO_IMG[n]=i }) }
+const octoReady=()=>octoLoaded>=OCTO_PARTS.length;
+function octoHTML(enraged){ octoLoad(); return `<canvas class="octoC" width="200" height="190" data-mv="float" data-big="1" data-enraged="${enraged?1:0}"></canvas>` }
+const octoRad=d=>d*Math.PI/180, octoClamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+// p：amp 觸手擺幅、spd 速度、shake 左右抖、lift 往上、tint 泛紅、sq 壓扁、gray 變灰、eye 眼睛張開比例、mouth 嘴巴大小
+function octoDraw(cv, t, p){
+  const g=cv.getContext('2d'), W=cv.width, H=cv.height, s=W/870;
+  g.clearRect(0,0,W,H); g.imageSmoothingEnabled=true; g.imageSmoothingQuality='high';
+  const D=(n,x,y,rot,sx,sy,px,py)=>{ g.save(); g.translate(x,y); g.rotate(rot||0); g.scale(sx==null?1:sx,sy==null?1:sy); g.drawImage(OCTO_IMG[n],-(px||0),-(py||0)); g.restore() };
+  g.save();
+  g.translate(W/2+p.shake*s, H-2+p.lift*s); g.scale(s,s); g.translate(-452,-1010);
+  g.translate(452,1010); g.scale(1+p.sq*.5, 1-p.sq*.45+Math.sin(t*2*p.spd)*.012); g.translate(-452,-1010);
+  const bob=Math.sin(t*2*p.spd)*5; g.translate(0,bob);
+  const tip={};
+  for(const nm in OCTO_TENT){
+    const T=OCTO_TENT[nm], r=OCTO_RIG[nm], base=Math.atan2(r.ty-r.py,r.tx-r.px);
+    const sway=p.still?0:(Math.sin(t*3*p.spd+T.ph)*octoRad(7)*p.amp+Math.sin(t*5.3*p.spd+T.ph*2)*octoRad(2)*p.amp);
+    const rot=octoRad(T.dir)-base+sway;
+    D(nm,T.ax,T.ay,rot,1,1,r.px,r.py);
+    const dx=r.tx-r.px, dy=r.ty-r.py, c=Math.cos(rot), sn=Math.sin(rot);
+    tip[nm]={x:T.ax+dx*c-dy*sn, y:T.ay+dx*sn+dy*c, sway};
+  }
+  D('body',259,318);
+  const eyeS=Math.max(.1,p.eye);
+  D('eyeL',452-92-54,545,0,1,eyeS,0,48); D('eyeR',452+92-54,545,0,1,eyeS,0,48);
+  D('mouth',452-38,610,0,1,p.mouth); D('cheekL',452-159,598); D('cheekR',452+105,598);
+  for(const nm in OCTO_NOTE){ const N=OCTO_NOTE[nm], q=tip[N.arm]; D(nm,q.x,q.y,q.sway*.6,1,1,N.hx,N.hy) }
+  g.restore();
+  if(p.tint>0||p.gray>0){ g.globalCompositeOperation='source-atop';
+    if(p.gray>0){ g.fillStyle='rgba(90,90,110,'+(p.gray*.6)+')'; g.fillRect(0,0,W,H) }
+    if(p.tint>0){ g.fillStyle='rgba(255,60,60,'+(p.tint*.45)+')'; g.fillRect(0,0,W,H) }
+    g.globalCompositeOperation='source-over' }
+}
+// 把戰鬥狀態（idle/hop/talk/hurt/defeat/rage/fid）換成部件動作
+function octoTick(a, now){
+  if(!octoReady()) return;
+  const cv=a.svg, t=now/1000, st=(now-a.t0)/1000, k=a.dur?octoClamp((now-a.t0)/a.dur,0,1):0, en=cv.dataset.enraged==='1';
+  const p={amp:en?1.5:1, spd:en?1.5:1, shake:0, lift:0, tint:en?.28:0, sq:0, gray:0, eye:1, mouth:1, still:reduce};
+  if(a.state==='hop'){ p.lift=-Math.sin(k*Math.PI)*40; p.sq=k<.15?.08*(k/.15):(k>.8?.08*((k-.8)/.2):-.03); p.amp=1.8 }
+  if(a.state==='talk'){ p.mouth=Math.floor(st*8)%2?1.35:1 }
+  if(a.state==='hurt'){ const q=1-k; p.shake=q*18*Math.sin(st*60); p.tint=Math.max(p.tint,q); p.sq=q*.07; p.eye=.15 }
+  if(a.state==='fid'){ p.amp=1+Math.sin(k*Math.PI)*2.4; p.spd=1+Math.sin(k*Math.PI)*.8; p.lift=-Math.sin(k*Math.PI)*8 }
+  if(a.state==='rage'){ p.amp=2.2; p.spd=2.4; p.shake=Math.sin(t*50)*3; p.tint=.35+.15*Math.sin(t*12); p.mouth=1.35 }
+  if(a.state==='defeat'){ p.amp=1-k*.8; p.sq=k*.22; p.gray=k; p.eye=.15; p.tint=0 }
+  if(a.state==='idle' && a.mood==='weak' && !reduce){ p.shake=Math.sin(t*34)*3; p.mouth=1.25; p.amp=1.4 }
+  if(a.state!=='defeat' && a.state!=='hurt'){ if(now>a.blinkAt){ a.blinkAt=now+2200+Math.random()*2600; a.blinkEnd=now+140 } if(now<(a.blinkEnd||0)) p.eye=.12 }
+  octoDraw(cv, t, p);
+}
+// 圖鑑、商店裡的靜止圖：圖片載入後補畫一次
+function octoStill(){ document.querySelectorAll('canvas.octoC:not([data-st])').forEach(c=>{ if(c.closest('#monBod')) return; if(!octoReady()) return; c.dataset.st='1'; octoDraw(c,1.2,{amp:1,spd:1,shake:0,lift:0,tint:0,sq:0,gray:0,eye:1,mouth:1,still:true}) }) }
+setInterval(octoStill,400);
 
 // ================= 版本 19：豐富的擊打特效 =================
 // themeHit：每一種擊打特效都有自己的招牌動畫，加上像素爆炸、打擊停頓、連擊加碼
