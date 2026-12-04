@@ -497,11 +497,13 @@ select{font:inherit;font-weight:700;padding:6px 10px;border:2px solid var(--line
 @keyframes apRise{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translateY(-140%) scale(1)}}
 @keyframes apFall{0%{opacity:0;transform:translateY(-60%) rotate(0)}20%{opacity:1}100%{opacity:0;transform:translateY(160%) rotate(180deg)}}
 @keyframes apFl{0%{opacity:1}50%{opacity:0}}
+/* 版本 27：光暈改成固定的發光外框（不再每一格重算），避免畫面抖動 */
 .aura-glow #heroBod,.aura-sparkle #heroBod,.aura-gold #heroBod,.aura-petal #heroBod,.aura-shadow #heroBod,.aura-electric #heroBod,.aura-fire #heroBod,.aura-frost #heroBod,.aura-bubble #heroBod,.aura-notes #heroBod,
-.pv.aura-glow>svg,.pv.aura-sparkle>svg,.pv.aura-gold>svg,.pv.aura-petal>svg,.pv.aura-shadow>svg,.pv.aura-electric>svg,.pv.aura-fire>svg,.pv.aura-frost>svg,.pv.aura-bubble>svg,.pv.aura-notes>svg{animation:auraPulse 1.8s ease-in-out infinite}
-@keyframes auraPulse{0%,100%{filter:drop-shadow(0 0 3px var(--aura)) drop-shadow(0 0 7px var(--aura))}50%{filter:drop-shadow(0 0 6px var(--aura)) drop-shadow(0 0 16px var(--aura))}}
-.aura-rainbow #heroBod,.aura-master #heroBod,.pv.aura-rainbow>svg,.pv.aura-master>svg{animation:auraRb 2.4s linear infinite}
-@keyframes auraRb{0%,100%{filter:drop-shadow(0 0 6px #ff5c8a) drop-shadow(0 0 14px #ff5c8a)}25%{filter:drop-shadow(0 0 6px #ffd23f) drop-shadow(0 0 14px #ffd23f)}50%{filter:drop-shadow(0 0 6px #5ce1ff) drop-shadow(0 0 14px #5ce1ff)}75%{filter:drop-shadow(0 0 6px #7be07b) drop-shadow(0 0 14px #7be07b)}}
+.pv.aura-glow>svg,.pv.aura-sparkle>svg,.pv.aura-gold>svg,.pv.aura-petal>svg,.pv.aura-shadow>svg,.pv.aura-electric>svg,.pv.aura-fire>svg,.pv.aura-frost>svg,.pv.aura-bubble>svg,.pv.aura-notes>svg{filter:drop-shadow(0 0 4px var(--aura)) drop-shadow(0 0 9px var(--aura))}
+.aura-rainbow #heroBod,.aura-master #heroBod,.pv.aura-rainbow>svg,.pv.aura-master>svg{filter:drop-shadow(0 0 5px #ff5c8a) drop-shadow(0 0 11px #5ce1ff)}
+.pv[class*="aura-"]::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,var(--aura) 0,transparent 68%);opacity:.18;pointer-events:none;animation:auraBreath 1.8s ease-in-out infinite}
+@keyframes auraBreath{50%{opacity:.4}}
+body.ovopen #scene *{animation-play-state:paused!important}
 .aura-shadow #heroBod{--aura:#4b2fa0}
 
 /* v8：發光粒子固定大小，不再被商店預覽的 svg 尺寸撐大 */
@@ -1144,9 +1146,10 @@ select{font:inherit;font-weight:700;padding:6px 10px;border:2px solid var(--line
 const $ = id => document.getElementById(id);
 
 // 版本號：每次更新加 1，畫面上會顯示，方便確認上傳的是最新版
-const VERSION = 26, VERSION_DATE = '2026-11-17';
+const VERSION = 27, VERSION_DATE = '2026-12-04';
 // 更新日誌：每次更新在最上面加一筆（顯示在老師面板）
 const CHANGELOG = [
+  {v:27, date:'2026-12-04', add:[], fix:['畫面會嚴重抖動（選角色、冒險地圖、戰鬥時都會）：原因是角色「會發光」的光暈一直重新計算，電腦負擔太大。光暈改成固定的發光外框，看起來幾乎一樣，但不會再卡','開著地圖、商店、選單這些視窗時，先暫停後面戰鬥畫面的動畫，減少抖動']},
   {v:26, date:'2026-11-17', add:['主畫面新增「挑戰模式」，有四種玩法，最高紀錄會跟著帳號存到試算表：節拍快答（音符跟著拍子滑過來，在碰到紅線以前答出來）、限時衝刺（60 秒能答對幾題）、生存模式（三顆愛心，越來越快、越來越長）、魔王挑戰（連續打五個地區的魔王，共用五顆愛心）','答對時，五線譜上的音符會變成同顏色的光球飛向怪獸；一題有好幾個音時，會一顆接一顆飛過去','每種武器有自己的攻擊動作：劍用揮的、法杖舉高轉一圈、迴力鏢和溜溜球往後拉再甩出去、長笛拿到嘴邊吹、小鼓咚咚敲兩下、光線槍舉平瞄準、召喚小龍時雙手舉高','勇者有心情了：等待時會東張西望、蹦一下，想很久會打哈欠；連擊 5 以上會興奮地一直跳，每 5 連擊歡呼一次；怪獸貼到面前或只剩一顆愛心時會緊張冒汗','每種怪獸有自己的動作：史萊姆彈跳、角怪搖擺、魚怪浮在半空中拍魚鰭、雪怪發抖打噴嚏、黑影怪忽大忽小、火焰怪一閃一閃、大魔王跺腳；身邊還會冒出泡泡、雪花、小火苗','怪獸被打中會被壓扁、彈回來再搖幾下；勇氣值快滿（怪獸快輸了）的時候會發抖冒汗','夥伴會一起參與：答對跟著跳、會心一擊翻一圈、每 5 連擊幫忙丟一顆小星星喊「加油！」、答錯會垂頭；快贏的時候跳得特別快','老師面板的「學生資料」多一欄「挑戰紀錄」（要先按一次「更新伺服器程式」）'], fix:['答錯的提示變溫和：畫面不再閃紅、震動變小，勇者不會變紅，改成頭上冒出「？」抓抓頭；正確的按鈕會輕輕跳三下並留著金色外框；提示文字的底色從紅色改成暖黃色','怪獸被打中後馬上講話時，受傷的動作不會再被蓋掉']},
   {v:25, date:'2026-10-30', add:['練習模式的語音換成 AI 人聲（曉臻）：有錄好的音檔就念人聲，沒有就用原本的電腦語音'], fix:['「高音ㄉㄡ」會念成「高音高音兜」，已修正','說明文字裡的注音符號改成「兜、瑞、咪、發、嗦、拉、西」再念']},
   {v:24, date:'2026-10-28', add:[], fix:['高音譜號、低音譜號改成直接畫出來（不再用字型），每台裝置上的位置和大小都一樣：高音譜號的螺旋中心壓在 G 線上、上下尾巴伸出五線之外；低音譜號的兩個點夾住 F 線','遊戲、練習和聽音題的五線譜都一起換成新譜號']},
@@ -3721,8 +3724,8 @@ function stopPlay(){ if(S.mode==='solo' && S.playing && S.stage) commit(); if(S.
 
 // ================= 畫面切換 =================
 const OVS=['ovLogin','ovHome','ovMap','ovPractice','ovLesson','ovTeam','ovWin','ovShop','ovDex','ovRank','ovPin','ovTeacher','ovSongs','ovDaily','ovEditor','ovCompose','ovViolin','ovXtra','ovChal'];
-function closeAll(){ OVS.forEach(id=>$(id).hidden=true); $('more').hidden=true }
-function show(id){ cancelAnimationFrame(S.tId); closeAll(); $(id).hidden=false; $(id).scrollTop=0; setTimeout(flushDanmaku, 400) }
+function closeAll(){ OVS.forEach(id=>$(id).hidden=true); $('more').hidden=true; document.body.classList.remove('ovopen') }
+function show(id){ cancelAnimationFrame(S.tId); closeAll(); document.body.classList.add('ovopen'); $(id).hidden=false; $(id).scrollTop=0; setTimeout(flushDanmaku, 400) }
 function resumeIfPlaying(){ closeAll(); if(S.playing && !S.busy) startTimer() }
 let backTo='home';
 function goBack(){ if(backTo==='game' && S.playing) resumeIfPlaying(); else if(backTo==='win'){ winShopBtn(); show('ovWin') } else home() }
