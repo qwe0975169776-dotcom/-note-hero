@@ -316,6 +316,8 @@ select{font:inherit;font-weight:700;padding:6px 10px;border:2px solid var(--line
 .regions{display:flex;flex-direction:column;gap:16px}
 .region{position:relative;border:3px solid var(--line);border-radius:22px;padding:14px;background:linear-gradient(160deg,var(--r1),var(--r2));color:#fff;overflow:hidden;text-align:left}
 .region.locked{filter:grayscale(.85) brightness(.95)}
+.hbtn.locked{opacity:.45;filter:grayscale(.8)}
+.recessban{background:#fff4cf;border:2px solid #f0c24b;border-radius:14px;padding:6px 12px;margin:6px 0;font-weight:700;text-align:center}
 .region .rh2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .region h3{margin:0;font-size:1.35rem;font-weight:900;-webkit-text-stroke:1px rgba(0,0,0,.35);paint-order:stroke fill}
 .region .rd{font-weight:800;font-size:.9rem;background:rgba(0,0,0,.25);border-radius:999px;padding:2px 10px}
@@ -856,6 +858,8 @@ body.ovopen #scene *{animation-play-state:paused!important}
     </form>
     <div class="note-err" id="loginMsg"></div>
     <div class="names" id="recent"></div>
+    <div class="row"><button class="big" id="btnClaim" hidden>把訪客進度存成新帳號</button></div>
+    <div class="note-err" id="claimMsg"></div>
     <div class="row"><button class="big alt" id="btnGuest">先用訪客玩</button><button class="big alt" id="btnTeacher2">老師面板</button></div>
     <div class="sub" id="loginCloud"></div>
   </div>
@@ -865,6 +869,7 @@ body.ovopen #scene *{animation-play-state:paused!important}
 <div class="overlay" id="ovHome" hidden>
   <div class="panel">
     <div class="rankcard" id="homeRank"></div>
+    <div class="recessban" id="recessBan" hidden>下課模式：現在只開放「練習模式」，其他功能先鎖住囉</div>
     <div class="classwall" id="classWall"></div>
     <button class="raidban" id="raidBanner" hidden></button>
     <div class="homegrid">
@@ -1063,6 +1068,7 @@ body.ovopen #scene *{animation-play-state:paused!important}
         <div class="r"><label for="tUnlock">解鎖全部關卡</label><input type="checkbox" id="tUnlock"> 上課時可以直接帶到任何一關</div>
         <div class="r"><label for="tLockAdv">關閉冒險地圖</label><input type="checkbox" id="tLockAdv"> 先讓小朋友做練習，之後再打開（全班同步）</div>
         <div class="r"><label for="tShopLock">鎖住商店</label><input type="checkbox" id="tShopLock"> 上課時不讓小朋友進商店（全班同步）</div>
+        <div class="r"><label for="tRecess">下課模式</label><input type="checkbox" id="tRecess"> 全班首頁只剩「練習模式」，其他功能先鎖住，再按一次就恢復（全班同步）</div>
         <div class="hint" id="cfgMsg"></div>
         <div class="r"><label for="tBigKeys">大按鈕模式</label><input type="checkbox" id="tBigKeys"> 只顯示這一區會出的音，按鈕變大（全班同步）</div>
         <div class="r"><label for="tEarQ">聽音題</label><input type="checkbox" id="tEarQ"> 關卡裡偶爾出現「聽音題」：只播聲音，聽出是哪個音（全班同步）</div>
@@ -1149,9 +1155,10 @@ body.ovopen #scene *{animation-play-state:paused!important}
 const $ = id => document.getElementById(id);
 
 // 版本號：每次更新加 1，畫面上會顯示，方便確認上傳的是最新版
-const VERSION = 28, VERSION_DATE = '2026-12-04';
+const VERSION = 29, VERSION_DATE = '2026-12-10';
 // 更新日誌：每次更新在最上面加一筆（顯示在老師面板）
 const CHANGELOG = [
+  {v:29, date:'2026-12-10', add:['訪客玩的成績不再寫進 Google 試算表（也不能打世界魔王），只存在這台裝置','訪客可以在登入畫面按「把訪客進度存成新帳號」：金幣、關卡、造型、寵物和前面玩過的成績都會帶進新帳號（名字已有人用就不能存）','老師面板新增「下課模式」：全班首頁只剩「練習模式」，其他功能先鎖住，再按一次就恢復（全班同步）'], fix:[]},
   {v:28, date:'2026-12-04', add:['珊瑚海灣的魔王「深海大王」換成新造型：音符大章魚王（頭戴小皇冠、兩隻手舉著音符）。八隻觸手、眼睛、嘴巴、音符都是分開的部件，會各自擺動、眨眼，被打到會抖，生氣時揮得更快，被打倒時縮成一團'], fix:[]},
   {v:27, date:'2026-12-04', add:[], fix:['畫面會嚴重抖動（選角色、冒險地圖、戰鬥時都會）：原因是角色「會發光」的光暈一直重新計算，電腦負擔太大。光暈改成固定的發光外框，看起來幾乎一樣，但不會再卡','開著地圖、商店、選單這些視窗時，先暫停後面戰鬥畫面的動畫，減少抖動']},
   {v:26, date:'2026-11-17', add:['主畫面新增「挑戰模式」，有四種玩法，最高紀錄會跟著帳號存到試算表：節拍快答（音符跟著拍子滑過來，在碰到紅線以前答出來）、限時衝刺（60 秒能答對幾題）、生存模式（三顆愛心，越來越快、越來越長）、魔王挑戰（連續打五個地區的魔王，共用五顆愛心）','答對時，五線譜上的音符會變成同顏色的光球飛向怪獸；一題有好幾個音時，會一顆接一顆飛過去','每種武器有自己的攻擊動作：劍用揮的、法杖舉高轉一圈、迴力鏢和溜溜球往後拉再甩出去、長笛拿到嘴邊吹、小鼓咚咚敲兩下、光線槍舉平瞄準、召喚小龍時雙手舉高','勇者有心情了：等待時會東張西望、蹦一下，想很久會打哈欠；連擊 5 以上會興奮地一直跳，每 5 連擊歡呼一次；怪獸貼到面前或只剩一顆愛心時會緊張冒汗','每種怪獸有自己的動作：史萊姆彈跳、角怪搖擺、魚怪浮在半空中拍魚鰭、雪怪發抖打噴嚏、黑影怪忽大忽小、火焰怪一閃一閃、大魔王跺腳；身邊還會冒出泡泡、雪花、小火苗','怪獸被打中會被壓扁、彈回來再搖幾下；勇氣值快滿（怪獸快輸了）的時候會發抖冒汗','夥伴會一起參與：答對跟著跳、會心一擊翻一圈、每 5 連擊幫忙丟一顆小星星喊「加油！」、答錯會垂頭；快贏的時候跳得特別快','老師面板的「學生資料」多一欄「挑戰紀錄」（要先按一次「更新伺服器程式」）'], fix:['答錯的提示變溫和：畫面不再閃紅、震動變小，勇者不會變紅，改成頭上冒出「？」抓抓頭；正確的按鈕會輕輕跳三下並留著金色外框；提示文字的底色從紅色改成暖黃色','怪獸被打中後馬上講話時，受傷的動作不會再被蓋掉']},
@@ -1556,8 +1563,15 @@ function commit(record, notes){
   if(player.test) return;   // 測試模式不寫進試算表
   if(notes) addLocalClass(notes);
   if(player.name){ const sc=rankScore(); send({action:'save', name:player.name, save:Object.assign({}, save, {badgeNames:badgeNames(), rankScore:sc, tierName:tierOf(sc).name, weak:weakNotes(), progress:progressText(), report:learnReport()}), record, notes}); }
-  else if(record) send({action:'record', record, notes});
+  else if(record) guestLogAdd(record, notes);   // 訪客：成績只存在這台裝置，等存成帳號時才一起上傳
 }
+function guestLogAdd(record, notes){
+  const L=lsGet('nh-guest-log',{records:[],notes:{}});
+  L.records.push(record); if(L.records.length>200) L.records=L.records.slice(-200);
+  for(const k in (notes||{})){ const c=L.notes[k]||(L.notes[k]={asked:0,wrong:0}); c.asked+=notes[k].asked||0; c.wrong+=notes[k].wrong||0 }
+  lsSet('nh-guest-log',L);
+}
+function savePayload(){ const sc=rankScore(); return Object.assign({}, save, {badgeNames:badgeNames(), rankScore:sc, tierName:tierOf(sc).name, weak:weakNotes(), progress:progressText(), report:learnReport()}) }
 
 // ================= audio =================
 let ac=null, sfxBus=null, musBus=null, noiseBuf=null;
@@ -3819,7 +3833,7 @@ function home(){
 }
 
 // ---------- 全班設定（存在 Google 試算表，所有裝置同步） ----------
-const CONFIG = {lockAdventure:false, lockShop:false, bigKeys:false, earQ:false};
+const CONFIG = {lockAdventure:false, lockShop:false, bigKeys:false, earQ:false, recess:false};
 async function fetchConfig(){
   if(!Cloud.ready()) return;
   try{ const j=await Cloud.get({action:'config'}); if(j.config) Object.assign(CONFIG, j.config); if(j.tune) setTune(j.tune) }catch(e){}
@@ -3827,11 +3841,22 @@ async function fetchConfig(){
 }
 const advLocked = () => !save.god && (CONFIG.lockAdventure || (!Cloud.ready() && T.lockAdventure));
 const shopLocked = () => !save.god && (CONFIG.lockShop || T.shopLock);
+const recessOn = () => !save.god && cfgOn('recess');
 function homeLocks(){
   const el=$('hAdv'); if(!el) return;
-  el.classList.toggle('locked', advLocked());
+  const rc=recessOn();
+  document.querySelectorAll('#ovHome .hbtn').forEach(b=>{ if(b.id!=='hPrac' && b.id!=='hAdv') b.classList.toggle('locked', rc) });
+  $('recessBan').hidden=!rc;
+  el.classList.toggle('locked', advLocked()||rc);
   if(advLocked()) $('hAdvSub').textContent='老師還沒開放，先去練習吧';
 }
+// 下課模式：首頁只放行「練習模式」
+$('ovHome').addEventListener('click',e=>{
+  if(!recessOn()) return;
+  const b=e.target.closest('.hbtn,#raidBanner');
+  if(!b || b.id==='hPrac') return;
+  e.stopPropagation(); e.preventDefault(); toastMsg('現在是下課模式，只開放練習模式喔');
+},true);
 async function setConfig(key, value){
   const m=$('cfgMsg');
   if(!Cloud.ready()){ if(key==='lockShop') T.shopLock=value; else T[key]=value; saveT(); m.textContent='還沒連接試算表，只對這台電腦有效。'; return }
@@ -3911,7 +3936,10 @@ function loginScreen(){
   const box=$('recent'); box.innerHTML='';
   names.forEach(n=>{ const b=document.createElement('button'); b.textContent=n; b.addEventListener('click',()=>login(n)); box.appendChild(b) });
   $('loginCloud').textContent = Cloud.ready() ? '存檔會寫進 Google 試算表' : '還沒連接 Google 試算表，存檔先存在這台電腦（老師可按「老師面板」連接）';
-  $('loginMsg').textContent=''; $('nameInput').value='';
+  $('loginMsg').textContent=''; $('nameInput').value=''; $('claimMsg').textContent=''; claimArmed=null;
+  const gl=lsGet('nh-guest-log',{records:[]});
+  const hasG = !player.name && !player.test && (save.coins>0 || (save.cleared||[]).length>0 || Object.keys(save.practice||{}).length>0 || gl.records.length>0);
+  $('btnClaim').hidden=!hasG; $('btnClaim').textContent='把訪客進度存成新帳號';
   show('ovLogin');
 }
 async function login(name){
@@ -3932,6 +3960,40 @@ async function login(name){
   $('btnLogin').disabled=false;
   commit(); renderHero(); hud(); refreshClass(); flush(); fetchConfig();
   home();
+}
+let claimArmed=null;
+async function claimGuest(){
+  const name=String($('nameInput').value||'').replace(/\s+/g,''), m=$('claimMsg');
+  if(player.name || player.test){ m.textContent='現在不是訪客，不能存'; return }
+  if(!name){ m.textContent='請先在上面輸入你想用的名字，再按這個按鈕'; return }
+  if(name==='訪客' || name===TEST_NAME){ m.textContent='這個名字不能用，請換一個'; return }
+  const gsave=normSave(save), L=lsGet('nh-guest-log',{records:[],notes:{}});
+  if(claimArmed!==name){
+    claimArmed=name;
+    m.textContent=`要把目前的進度（${gsave.coins} 金幣、已過 ${progressText(gsave)}）存成「${name}」嗎？再按一次按鈕就存。`;
+    $('btnClaim').textContent=`確定存成「${name}」`; return;
+  }
+  const cache=lsGet('nh-players',{});
+  if(cache[name]){ m.textContent=`「${name}」已經有存檔了，請換一個名字，或直接點名字登入`; claimArmed=null; $('btnClaim').textContent='把訪客進度存成新帳號'; return }
+  $('btnClaim').disabled=true; m.textContent='存檔中…';
+  const prev={name:player.name, save};
+  try{
+    player.name=name; player.test=false; save=gsave; save.god=false; grantPets();
+    if(Cloud.ready()){
+      const j=await Cloud.post({action:'claim', name, save:savePayload(), records:L.records, notes:L.notes});
+      if(j && j.exists){ player.name=prev.name; save=prev.save; m.textContent=`「${name}」已經有人用了，請換一個名字，或直接點名字登入`; claimArmed=null; $('btnClaim').textContent='把訪客進度存成新帳號'; $('btnClaim').disabled=false; return }
+    }
+  }catch(e){
+    player.name=prev.name; save=prev.save;
+    m.textContent='連不到試算表，沒辦法確認名字有沒有人用，請稍後再試（訪客進度還在）';
+    claimArmed=null; $('btnClaim').textContent='把訪客進度存成新帳號'; $('btnClaim').disabled=false; return;
+  }
+  if(L.notes) addLocalClass(L.notes);
+  persistLocal();
+  try{ localStorage.removeItem('nh-guest'); localStorage.removeItem('nh-guest-log') }catch(e){}
+  $('btnClaim').disabled=false; claimArmed=null;
+  refreshClass(); fetchConfig(); renderHero(); hud(); home();
+  toastMsg(`已存成「${name}」，下次直接點名字登入就好`);
 }
 function makeGod(){
   save.god=true;
@@ -4375,9 +4437,9 @@ function openTeacher(){
   show('ovTeacher');
   $('raidRegion').innerHTML=REGIONS.map((R,i)=>`<option value="${i}">${i+1}. ${R.name}</option>`).join('');
   showRaidStatus(); fetchRaid().then(showRaidStatus);
-  $('tMul').value=String(T.timeMul); $('tUnlock').checked=!!T.unlockAll; $('tShopLock').checked=!!(CONFIG.lockShop||T.shopLock); $('tLockAdv').checked=!!(CONFIG.lockAdventure||T.lockAdventure);
+  $('tMul').value=String(T.timeMul); $('tUnlock').checked=!!T.unlockAll; $('tShopLock').checked=!!(CONFIG.lockShop||T.shopLock); $('tLockAdv').checked=!!(CONFIG.lockAdventure||T.lockAdventure); $('tRecess').checked=cfgOn('recess');
   $('tBigKeys').checked=cfgOn('bigKeys'); $('tEarQ').checked=cfgOn('earQ');
-  fetchConfig().then(()=>{ $('tShopLock').checked=!!(CONFIG.lockShop||(!Cloud.ready()&&T.shopLock)); $('tLockAdv').checked=!!(CONFIG.lockAdventure||(!Cloud.ready()&&T.lockAdventure)); $('tBigKeys').checked=cfgOn('bigKeys'); $('tEarQ').checked=cfgOn('earQ') }); $('tVoice').checked=!!prefs.voice;
+  fetchConfig().then(()=>{ $('tShopLock').checked=!!(CONFIG.lockShop||(!Cloud.ready()&&T.shopLock)); $('tLockAdv').checked=!!(CONFIG.lockAdventure||(!Cloud.ready()&&T.lockAdventure)); $('tBigKeys').checked=cfgOn('bigKeys'); $('tEarQ').checked=cfgOn('earQ'); $('tRecess').checked=cfgOn('recess') }); $('tVoice').checked=!!prefs.voice;
   $('tUrl').value=SHEET_URL||T.url; $('tUrl').readOnly=!!SHEET_URL; $('tPin').value=T.pin;
   if(SHEET_URL) $('tpTestMsg').textContent='試算表網址已經寫在遊戲檔案裡。按「測試連線」檢查是否正常。';
   $('tpLog').innerHTML=CHANGELOG.map(c=>`<div class="ent"><h5>版本 ${c.v}<small>${c.date}</small>${c.v===VERSION?'<span class="now">目前版本</span>':''}</h5><ul>${(c.add||[]).map(x=>`<li>新增：${x}</li>`).join('')}${(c.fix||[]).map(x=>`<li class="fix">修復：${x}</li>`).join('')}</ul></div>`).join('');
@@ -4393,6 +4455,7 @@ bindT('tMul',e=>T.timeMul=Number(e.value)||1);
 bindT('tUnlock',e=>T.unlockAll=e.checked);
 $('tShopLock').addEventListener('change',e=>setConfig('lockShop', e.target.checked));
 $('tLockAdv').addEventListener('change',e=>setConfig('lockAdventure', e.target.checked));
+$('tRecess').addEventListener('change',e=>setConfig('recess', e.target.checked));
 $('tBigKeys').addEventListener('change',e=>{ setConfig('bigKeys', e.target.checked); if(!Cloud.ready()) T.bigKeys=e.target.checked; fitKeys(S.keyList||KEYS) });
 $('tEarQ').addEventListener('change',e=>{ setConfig('earQ', e.target.checked); if(!Cloud.ready()) T.earQ=e.target.checked });
 $('tVoice').addEventListener('change',e=>{ prefs.voice=e.target.checked; savePrefs() });
@@ -4528,6 +4591,7 @@ function raidBanner(){
 }
 function startRaid(){
   const r=RAID.state; if(!r||!r.active) return;
+  if(!player.name){ toastMsg('訪客不能打世界魔王，先輸入名字登入吧'); return }
   const ri=Math.min(REGIONS.length-1, Math.max(0, r.region|0));
   S.mode='solo'; S.sub='raid'; S.raidId=r.id; S.raidPending=0; S.raidMine=0;
   S.stage={id:'raid', r:ri, n:0, seq:ri>=2?[1,2]:[1], seq2:[2,3], time:REGIONS[ri].t, goal:1e9, boss:false};
@@ -4718,7 +4782,7 @@ on('tabSkin',()=>setTab('skin')); on('tabWpn',()=>setTab('wpn')); on('tabFx',()=
 on('tabMon',()=>setDexTab('mon')); on('tabBadge',()=>setDexTab('badge'));
 on('who',loginScreen); on('btnSwitch',loginScreen);
 $('loginForm').addEventListener('submit',e=>{ e.preventDefault(); login($('nameInput').value) });
-on('btnGuest',guest);
+on('btnGuest',guest); on('btnClaim',claimGuest);
 on('btnGodWin',async()=>{ $('more').hidden=true; if(!save.god||!S.playing||S.busy) return; S.busy=true; stopTimer(); S.power=goal(); await heroAttack(true); await win() });
 on('tpTestMode',()=>{ closeAll(); startTestMode() });
 on('btnTeacher',()=>openPin(S.playing?'game':'home')); on('btnTeacher2',()=>openPin('login')); on('btnTeacher3',()=>openPin('home'));

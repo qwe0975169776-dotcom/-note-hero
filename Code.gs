@@ -68,7 +68,7 @@ function testSave() {
   rebuildBoard_();
 }
 
-const CODE_VERSION = 12;   // 檢查用：網址回傳的版本號
+const CODE_VERSION = 13;   // 檢查用：網址回傳的版本號
 
 // ---------- 網頁應用程式入口 ----------
 function out_(o) {
@@ -118,6 +118,17 @@ function doPost(e) {
     if (d.action === 'tuneSet')  { tuneSync_(d.rows); tuneSet_(d.changes || {}); return out_({ ok: true, tune: tune_() }); }
     if (d.action === 'users')    return out_({ ok: true, users: users_() });
     if (d.action === 'userEdit') { const r = userEdit_(d.name, d.op, d.label); rebuildBoard_(); return out_(Object.assign({ ok: true }, r)); }
+    if (d.action === 'claim') {
+      // 訪客把進度存成新帳號：名字已經有人用就不動任何資料
+      const nm = String(d.name || '').trim();
+      if (!nm || nm === '訪客' || !d.save) return out_({ ok: false, error: '名字或存檔不對' });
+      if (findRow_(usersSheet_(), nm) >= 0) return out_({ ok: true, exists: true });
+      const res = saveUser_(nm, d.save) || {};
+      (d.records || []).slice(0, 200).forEach(r => { if (r) { r.name = nm; addRecord_(r); } });
+      if (d.notes) addNotes_(d.notes);
+      rebuildBoard_();
+      return out_({ ok: true, exists: false, ops: res.ops || [], tSeen: res.tSeen || 0 });
+    }
     if (d.action === 'record') {
       if (d.record) addRecord_(d.record);
       if (d.notes)  addNotes_(d.notes);
@@ -272,9 +283,9 @@ function noteStats_() {
 }
 
 // ---------- 全班設定（關閉冒險地圖、鎖商店） ----------
-const CONFIG_KEYS = ['lockAdventure', 'lockShop', 'bigKeys', 'earQ'];
+const CONFIG_KEYS = ['lockAdventure', 'lockShop', 'bigKeys', 'earQ', 'recess'];
 function config_() {
-  const s = configSheet_(), n = s.getLastRow(), out = { lockAdventure: false, lockShop: false, bigKeys: false, earQ: false };
+  const s = configSheet_(), n = s.getLastRow(), out = { lockAdventure: false, lockShop: false, bigKeys: false, earQ: false, recess: false };
   if (n >= 2) s.getRange(2, 1, n - 1, 2).getValues().forEach(r => { if (CONFIG_KEYS.includes(r[0])) out[r[0]] = r[1] === true || r[1] === 'TRUE' || r[1] === 'true'; });
   return out;
 }
