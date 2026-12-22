@@ -76,6 +76,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .timer{width:min(100%,540px);height:10px;border-radius:999px;background:#e7e2cf;overflow:hidden}
 .timer i{display:block;height:100%;width:100%;background:var(--good);transform-origin:left}
 .timer.off{visibility:hidden}
+#homeSnd{gap:6px;margin:8px 0}#homeSnd button{flex:1;padding:8px 4px;font-size:14px;min-height:0}#homeSnd button.off{opacity:.55}
 .msg{position:absolute;top:10px;left:50%;transform:translateX(-50%);font-weight:900;font-size:1.25rem;padding:4px 16px;border-radius:999px;white-space:nowrap;z-index:1}
 .msg.good{background:#dff3e4;color:var(--good)}
 .msg.bad{background:#fde3e0;color:var(--danger)}
@@ -777,6 +778,72 @@ body.ovopen #scene *{animation-play-state:paused!important}
 .chalbest{font-weight:900;font-size:.95rem}
 .chalrow .big{padding:8px 20px;white-space:nowrap}
 @media (max-width:420px){ .chalrange{grid-template-columns:repeat(2,minmax(0,1fr))} }
+/* ================= 版本 30：雙譜島 ================= */
+.scene.r-clef{--sky-a:#ffb98a;--sky-b:#ffe9c7;--gnd:#9be07b;--gnd-dk:#5aa05a}
+.scene.r-clef .ground::after{background:repeating-linear-gradient(90deg,transparent 0 10%,rgba(107,79,176,.12) 10% 10.6%)}
+.weather.note i{background:none;border-radius:0;width:14px!important;height:16px!important;opacity:.75;animation-name:rise2}
+.weather.note i::before{content:"♪";font-size:16px;color:#fff;text-shadow:0 0 4px #6b4fb0}
+.weather.note i{top:auto;bottom:-20px}
+.region.island{border-color:#ffd23f;box-shadow:0 0 0 3px #ffd23f inset}
+.region .newtag{display:inline-block;margin-left:8px;font-size:.72rem;background:#ff5c8a;color:#fff;border:2px solid var(--line);border-radius:999px;padding:1px 8px;vertical-align:middle;-webkit-text-stroke:0}
+.region .clefs{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.85);color:var(--ink);border-radius:12px;padding:2px 8px}
+
+/* ================= 版本 30：立體風格（2.5D）：場景有景深、按鈕有厚度、地圖是浮空島；五線譜保持平面好讀 ================= */
+.stylebtn{display:inline-flex;align-items:center;gap:6px}
+body.s3d{background:radial-gradient(120% 80% at 50% 0%,#fff6e0 0%,var(--sky) 45%,var(--sky2) 100%)}
+.s3d .scene{perspective:520px;perspective-origin:50% 30%;box-shadow:inset 0 -30px 40px -30px rgba(0,0,0,.25),0 8px 0 rgba(36,50,74,.22),0 16px 26px rgba(0,0,0,.16)}
+.s3d .scene::before{content:"";position:absolute;left:0;right:0;top:46%;height:22%;background:linear-gradient(transparent,rgba(255,255,255,.35),transparent);pointer-events:none;z-index:0}
+.s3d .decor{transform-origin:50% 100%;animation:camSway 16s ease-in-out infinite alternate}
+.s3d .decor svg{filter:saturate(1.05)}
+@keyframes camSway{from{transform:translateX(-1.2%) scale(1.06)}to{transform:translateX(1.2%) scale(1.06)}}
+.s3d .ground{left:-40%;right:-40%;height:46%;bottom:-14%;border-top:0;transform-origin:50% 0;transform:rotateX(62deg);background:linear-gradient(var(--gnd-dk) 0%,var(--gnd) 18%,var(--gnd) 70%,color-mix(in srgb,var(--gnd) 75%,#000) 100%)}
+.s3d .ground::after{background:repeating-linear-gradient(90deg,transparent 0 4.6%,rgba(0,0,0,.09) 4.6% 4.9%),repeating-linear-gradient(0deg,transparent 0 12%,rgba(0,0,0,.07) 12% 13%)!important}
+.s3d .ground::before{content:"";position:absolute;left:0;right:0;top:-3px;height:6px;background:var(--gnd-dk);filter:blur(1px);opacity:.7}
+.s3d .actor{bottom:12%}
+.s3d .actor .shadow{left:4%;right:4%;bottom:-8%;height:14%;background:radial-gradient(closest-side,rgba(0,0,0,.38),rgba(0,0,0,.14) 60%,transparent);filter:blur(1px)}
+.s3d .actor .bod{filter:drop-shadow(0 3px 2px rgba(0,0,0,.22))}
+.s3d .actor canvas.octoC{image-rendering:auto}
+.s3d .card{background:linear-gradient(#fffdf7,#fff7e6);box-shadow:0 8px 0 rgba(36,50,74,.22),0 16px 28px rgba(36,50,74,.16)}
+.s3d .key{background:linear-gradient(180deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.08) 42%,rgba(0,0,0,.08) 100%),var(--c);box-shadow:0 7px 0 var(--line),0 12px 14px rgba(0,0,0,.18)}
+.s3d .key:active:not(:disabled){transform:translateY(6px);box-shadow:0 1px 0 var(--line),0 3px 6px rgba(0,0,0,.18)}
+.s3d .hbtn{background-image:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 50%);box-shadow:0 6px 0 var(--line),0 12px 16px rgba(0,0,0,.14)}
+.s3d .panel{box-shadow:0 10px 0 rgba(0,0,0,.22),0 22px 40px rgba(0,0,0,.2)}
+/* 地圖：每個地區是一座浮空島，慢慢上下飄 */
+.s3d .regions{perspective:1100px;gap:46px;padding:6px 4px 40px}
+.s3d .region{overflow:visible;transform:rotateX(10deg);transform-style:preserve-3d;border-radius:26px;box-shadow:0 10px 0 rgba(0,0,0,.22),0 26px 30px -10px rgba(0,0,0,.3);animation:islandBob 6s ease-in-out infinite}
+.s3d .region:nth-child(2n){animation-delay:-2s}.s3d .region:nth-child(3n){animation-delay:-4s}
+.s3d .region::after{content:"";position:absolute;left:12%;right:12%;bottom:-34px;height:36px;background:linear-gradient(#8a6a4a,#5b4636);clip-path:polygon(0 0,100% 0,78% 55%,56% 100%,40% 70%,22% 60%);z-index:-1;border-radius:0 0 30px 30px;opacity:.95}
+.s3d .region.locked::after{filter:grayscale(.7)}
+.s3d .region::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(170deg,rgba(255,255,255,.28),transparent 40%);pointer-events:none}
+@keyframes islandBob{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.s3d .node{background:radial-gradient(circle at 35% 30%,#fff 0 40%,#e9eef5 100%);box-shadow:0 5px 0 var(--line),0 9px 10px rgba(0,0,0,.25)}
+.s3d .node.boss{background:radial-gradient(circle at 35% 30%,#fff 0 30%,#ffc9c2 100%)}
+@media (prefers-reduced-motion: reduce){.s3d .decor,.s3d .region{animation:none}}
+
+/* ================= 版本 31：血條版（左勇者、右怪獸） ================= */
+.vs{position:absolute;left:8px;right:8px;top:7px;z-index:6;display:flex;align-items:flex-start;gap:6px;pointer-events:none}
+.vs[hidden]{display:none}
+.hpb{flex:1;min-width:0}
+.hpn{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-weight:900;font-size:.82rem;line-height:1.1;color:#fff;-webkit-text-stroke:3px var(--line);paint-order:stroke fill;margin:0 2px 2px;text-shadow:none}
+.hpn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.hpn b{font-size:.74rem;white-space:nowrap}
+.hpb.mon .hpn{flex-direction:row-reverse}
+.hpbar{position:relative;height:17px;border:3px solid var(--line);border-radius:999px;background:rgba(36,50,74,.55);overflow:hidden;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.hpbar i{position:absolute;left:0;top:0;bottom:0;border-radius:999px}
+.hpb.mon .hpbar i{left:auto;right:0}
+.hpbar .fill{width:100%;transition:width .3s ease-out;background:linear-gradient(#8cf08a,#2fb34a)}
+.hpbar .ghost{width:100%;transition:width .9s ease-in .35s;background:#fff3a6}
+.hpb.mon .hpbar .fill{background:linear-gradient(#ff8a7e,#d9322b)}
+.hpb.hero.mid .fill{background:linear-gradient(#ffe27a,#f0a722)}
+.hpb.hero.low .fill{background:linear-gradient(#ff8a7e,#d9322b);animation:hpWarn .6s ease-in-out infinite alternate}
+.hpb.boss .hpbar::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;background:var(--line);opacity:.85}
+.hpb.hit .hpbar{animation:hpShake .35s}
+.vsm{flex:none;align-self:center;font-weight:900;font-size:.8rem;color:#ffd23f;-webkit-text-stroke:3px var(--line);paint-order:stroke fill;margin-top:8px}
+@keyframes hpShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+@keyframes hpWarn{from{filter:brightness(1)}to{filter:brightness(1.35)}}
+body.hpmode .hudsolo .meter{display:none}
+body.hpmode .hudsolo .lives{display:none}
+@media (prefers-reduced-motion: reduce){.hpb.hit .hpbar,.hpb.hero.low .fill{animation:none}.hpbar .ghost,.hpbar .fill{transition:none}}
 </style>
 </head>
 <body>
@@ -801,6 +868,7 @@ body.ovopen #scene *{animation-play-state:paused!important}
         <button class="tbtn" id="btnDex">收藏</button>
         <button class="tbtn" id="btnTimer" aria-pressed="true">限時</button>
         <button class="tbtn" id="btnMusic" aria-pressed="true">音樂</button>
+        <button class="tbtn" id="btnMVol">音樂音量：大</button>
         <button class="tbtn" id="btnSound" aria-pressed="true">音效</button>
         <button class="tbtn" id="btnFull">全螢幕</button>
         <button class="tbtn" id="btnTeacher">老師面板</button>
@@ -814,6 +882,11 @@ body.ovopen #scene *{animation-play-state:paused!important}
     <div class="decor" id="decor"></div>
     <div class="weather" id="weather"></div>
     <div class="dark" id="dark"></div>
+    <div class="vs" id="vs" hidden>
+      <div class="hpb hero" id="hpHero"><div class="hpn"><span id="hpHeroName">勇者</span><b id="hpHeroNum"></b></div><div class="hpbar" role="progressbar" aria-label="勇者血量" aria-valuemin="0" aria-valuemax="100"><i class="ghost"></i><i class="fill"></i></div></div>
+      <div class="vsm" aria-hidden="true">VS</div>
+      <div class="hpb mon" id="hpMon"><div class="hpn"><span id="hpMonName">怪獸</span><b id="hpMonNum"></b></div><div class="hpbar" role="progressbar" aria-label="怪獸血量" aria-valuemin="0" aria-valuemax="100"><i class="ghost"></i><i class="fill"></i></div></div>
+    </div>
     <div class="ground"></div>
     <div class="actor hero" id="hero"><div class="shadow"></div><div class="aurap" id="heroAura"></div><div class="pet" id="pet" hidden></div><div class="bod" id="heroBod"></div></div>
     <div class="actor hero" id="hero2" hidden><div class="shadow"></div><div class="bod" id="hero2Bod"></div></div>
@@ -869,6 +942,7 @@ body.ovopen #scene *{animation-play-state:paused!important}
 <div class="overlay" id="ovHome" hidden>
   <div class="panel">
     <div class="rankcard" id="homeRank"></div>
+    <div class="row" id="homeSnd"><button class="big alt" id="hMus">音樂：開</button><button class="big alt" id="hMVol">音量：大</button><button class="big alt" id="hSnd">音效：開</button></div>
     <div class="recessban" id="recessBan" hidden>下課模式：現在只開放「練習模式」，其他功能先鎖住囉</div>
     <div class="classwall" id="classWall"></div>
     <button class="raidban" id="raidBanner" hidden></button>
@@ -886,7 +960,7 @@ body.ovopen #scene *{animation-play-state:paused!important}
       <button class="hbtn xtra" id="hXtra"><b>進階挑戰</b><small>低音譜號・高音區</small></button>
       <button class="hbtn chal" id="hChal"><b>挑戰模式</b><small>快答・衝刺・生存・魔王</small></button>
     </div>
-    <div class="row"><button class="big alt" id="btnSwitch">換玩家</button><button class="big alt" id="btnTeacher3">老師面板</button></div>
+    <div class="row"><button class="big alt stylebtn" id="btnStyle">畫面：立體</button><button class="big alt" id="btnSwitch">換玩家</button><button class="big alt" id="btnTeacher3">老師面板</button></div>
   </div>
 </div>
 
@@ -1155,9 +1229,16 @@ body.ovopen #scene *{animation-play-state:paused!important}
 const $ = id => document.getElementById(id);
 
 // 版本號：每次更新加 1，畫面上會顯示，方便確認上傳的是最新版
-const VERSION = 29, VERSION_DATE = '2026-12-10';
+const VERSION = 36, VERSION_DATE = '2026-12-17';
 // 更新日誌：每次更新在最上面加一筆（顯示在老師面板）
 const CHANGELOG = [
+  {v:36, date:'2026-12-22', add:['主畫面下方新增三顆按鈕：音樂開關、音樂音量（大／中／小）、音效開關，不用進關卡就能調；戰鬥中的選單照樣保留，兩邊會同步'], fix:[]},
+  {v:35, date:'2026-12-22', add:['勇者血量剩 25% 以下時，音樂也會換成緊張版','練習課的時候配樂自動變小聲（約四成），小朋友比較聽得到語音','選單新增「音樂音量：大／中／小」，會記住你的選擇；「音效」開關現在也管過關、失敗等短曲','打開冒險地圖時，會在背景慢慢預載各島的音樂，進島不用再等'], fix:[]},
+  {v:34, date:'2026-12-17', add:['加入 24 首配樂：首頁／地圖／商店一首；7 座島各自一首，怪獸靠近、血量變低或魔王發怒時，會順著節拍換成「緊張版」；魔王關和挑戰模式各有專屬曲；過關、失敗、打敗魔王、解鎖新島、新造型、破紀錄各有短曲','音樂會自動載入（只載入要用的），念語音時會自動變小聲；右上角音樂開關照舊可以關'], fix:['如果配樂檔案載入失敗，會自動改用原本的合成音樂，不會變成沒聲音']},
+  {v:33, date:'2026-12-17', add:['雙譜島正式命名為「弦音島」，拿掉低音譜號，只用高音譜號，範圍從下加二線下面的 ㄙㄛ 到上加一線上面的 ㄒㄧ，剛好是小提琴第一把位。8 關依序是 D 弦、A 弦、G 弦（下加線）、E 弦（上加線）、下半段、上半段、整段音域，最後是魔王「弦音龍王」；怪獸、徽章、通關獎勵也跟著改名','練習模式新增「小提琴音域」3 課：下加線（ㄙㄛ ㄌㄚ ㄒㄧ）、上加線（ㄌㄚ ㄒㄧ）、整段音域；練習用的五線譜會自動拉高，放得下下加二線和上加線','「五線譜小博士」徽章改成完成全部 9 個基礎練習（原本 6 個，加上小提琴音域 3 個）'], fix:['小提琴單元的音名（指板上的音、答對答錯的說明）全部改成注音，不再出現 Do Re Mi 和英文字母；琴弦名稱 G D A E 保留']},
+  {v:32, date:'2026-12-17', add:['立體畫面的攻擊特效加強：爆炸變大、多一圈衝擊環和放射光線、斬擊更粗更亮、粒子更多、鏡頭震動更明顯','音符飛向怪獸的光球變大、拖尾變長，命中時爆開更多','勇者出招的瞬間，先把怪獸的對話泡泡收起來，不會擋住特效'], fix:['修正血條版之後立體畫面的特效看起來太弱、像是不見了']},
+  {v:31, date:'2026-12-17', add:['戰鬥畫面改成血條版：場景上方左邊是勇者的血條、右邊是怪獸的血條。答對時怪獸的血會減少（白色的殘影慢慢跟上），血歸零就過關；答錯時勇者被打，血條會抖一下','勇者的血條會隨血量變色（綠→黃→紅），快沒血時紅色會閃，勇者也會緊張冒汗','一般關卡：勇者血量歸零時不會失敗，夥伴會把勇者扶起來、血回到一半繼續打，只是這一關最多拿 2 顆星','魔王關和達人之島：勇者血量歸零就失敗（和以前愛心用完一樣）；魔王血條中間有一條線，過了就會生氣','原本畫面上的勇氣值條和愛心，在冒險關卡裡換成血條；挑戰模式和練習模式維持原樣','老師面板的「愛心」欄位改名為「可答錯次數」'], fix:[]},
+  {v:30, date:'2026-12-17', add:['冒險地圖新增第 6 座島「雙譜島」（暫名）：8 關，高音區（C5～C6）、低音譜號、高低音譜混合，最後是魔王「雙譜龍王」；打敗魔王城堡的大魔王就能來','雙譜島通關獎勵：造型「譜號魔法師」＋武器「譜號權杖」＋徽章「雙譜勇者」','商店新增 5 個造型：小指揮家、章魚小帽、火鳳凰、星河法師、小龍騎士','每種武器多一個第 4 階擊打特效：震波衝擊、煙火大會、星河漩渦','新的畫面風格「立體」：場景有景深和透視地面、角色換成平滑的立體造型、打中時鏡頭會往前推、按鈕更有厚度、冒險地圖變成會飄的浮空島；五線譜保持平面好讀。主畫面可以切回原本的像素風'], fix:[]},
   {v:29, date:'2026-12-10', add:['訪客玩的成績不再寫進 Google 試算表（也不能打世界魔王），只存在這台裝置','訪客可以在登入畫面按「把訪客進度存成新帳號」：金幣、關卡、造型、寵物和前面玩過的成績都會帶進新帳號（名字已有人用就不能存）','老師面板新增「下課模式」：全班首頁只剩「練習模式」，其他功能先鎖住，再按一次就恢復（全班同步）'], fix:[]},
   {v:28, date:'2026-12-04', add:['珊瑚海灣的魔王「深海大王」換成新造型：音符大章魚王（頭戴小皇冠、兩隻手舉著音符）。八隻觸手、眼睛、嘴巴、音符都是分開的部件，會各自擺動、眨眼，被打到會抖，生氣時揮得更快，被打倒時縮成一團'], fix:[]},
   {v:27, date:'2026-12-04', add:[], fix:['畫面會嚴重抖動（選角色、冒險地圖、戰鬥時都會）：原因是角色「會發光」的光暈一直重新計算，電腦負擔太大。光暈改成固定的發光外框，看起來幾乎一樣，但不會再卡','開著地圖、商店、選單這些視窗時，先暫停後面戰鬥畫面的動畫，減少抖動']},
@@ -1230,7 +1311,8 @@ const VSTR = {G:55, D:62, A:69, E:76};
 const VSLOT = [{f:0,t:'空弦'},{f:1,t:'低1指'},{f:1,t:'1指'},{f:2,t:'低2指'},{f:2,t:'高2指'},{f:3,t:'3指'},{f:4,t:'低4指'},{f:4,t:'4指'}];
 const VPOS = [];
 Object.entries(VSTR).forEach(([s,open])=>VSLOT.forEach((sl,i)=>{ const k=pitchNote(open+i,'g'); VPOS.push({s, i, f:sl.f, t:sl.t, k, nat:!NOTES[k].sharp}) }));
-const zyName = k => { const n=NOTES[k]; if(n.pitch) return `${n.zy}（${n.letter}${n.oct}）`; return (n.high?'高音':'') + n.zy };
+const inViolin = () => { try{ return S.sub==='violin' || (S.sub==='stage' && !!(S.stage&&S.stage.xp)) }catch(e){ return false } };   // 版本 33：小提琴單元和弦音島不顯示英文音名
+const zyName = k => { const n=NOTES[k]; if(n.pitch) return inViolin() ? n.zy : `${n.zy}（${n.letter}${n.oct}）`; return (n.high?'高音':'') + n.zy };
 
 // 20 套造型
 const SKINS = [
@@ -1369,7 +1451,7 @@ const BADGES = [
   {id:'perfect',  m:'零', name:'零失誤',     desc:'一題都沒答錯就過關'},
   {id:'fast',     m:'快', name:'閃電手',     desc:'2 秒內答對一題'},
   {id:'seq3',     m:'三', name:'三音連發',   desc:'一次答對 3 個音'},
-  {id:'practice', m:'譜', name:'五線譜小博士', desc:'完成全部 6 個練習'},
+  {id:'practice', m:'譜', name:'五線譜小博士', desc:'完成全部 9 個基礎練習（含小提琴音域）'},
   {id:'region',   m:'區', name:'地區英雄',   desc:'打敗第一個地區魔王'},
   {id:'boss',     m:'王', name:'打倒大魔王', desc:'在魔王城堡打敗大魔王'},
   {id:'stars',    m:'星', name:'三星地區',   desc:'一個地區 5 關全部三顆星'},
@@ -1396,7 +1478,7 @@ const LESSONS = [
 const LANE = 9;
 
 // ---------- 達人之島（高難度，有愛心限制） ----------
-REGIONS.push({id:'master', name:'達人之島', desc:'高手限定：答錯會扣愛心，扣光就失敗', pool:KEYS, t:2.6, song:'master', mons:['mShadow','mCrystal'], boss:'mBoss', reward:{skin:'maestro'}, c1:'#3b2b6b', c2:'#120c2b', master:true});
+REGIONS.push({id:'master', name:'達人之島', desc:'高手限定：答錯會扣血，血扣光就失敗', pool:KEYS, t:2.6, song:'master', mons:['mShadow','mCrystal'], boss:'mBoss', reward:{skin:'maestro'}, c1:'#3b2b6b', c2:'#120c2b', master:true});
 [
   {seq:[3],   seq2:[3],   time:2.6, groups:5, lives:3},
   {seq:[3,4], seq2:[3,4], time:2.5, groups:5, lives:3},
@@ -1413,6 +1495,50 @@ MONS.push(
   {id:'mBoss',    name:'音符大魔神', r:5, c:'#6b2fa0', horn:true, hornC:'#ffd23f', fins:true, finC:'#ff5c8a', big:true, crown:true, boss:true},
 );
 SKINS.push({id:'maestro', name:'音符達人', tag:'達人之島限定', price:0, reward:'master', head:'maestro', a:'#3f8f4a', b:'#f5b82e', body:'#1e1b3a', skin:'#ffd9b8', wpn:'rainbow', w:'#ffd23f'});
+
+// ================= 版本 30：弦音島（版本 33 起：只用高音譜號、G3～B5、小提琴第一把位） =================
+// xp：這一關用哪些音。g＝高音譜號的 MIDI 範圍，f＝低音譜號的 MIDI 範圍（只出白鍵的音）
+const ISLAND_NAME = '弦音島';
+REGIONS.push({id:'clef', name:ISLAND_NAME, desc:'高音譜號・下加兩線到上加一線・小提琴第一把位的音', pool:KEYS, t:8, song:'clef', mons:['clefG','clefF'], boss:'clefK', reward:{skin:'clefkn', wpn:'clefwand'}, c1:'#ffcf7a', c2:'#6b4fb0', island:true});
+const ISLAND_RI = REGIONS.length-1;
+// 只用高音譜號，範圍 G3～B5（MIDI 55～83）＝小提琴第一把位：G 弦空弦到 E 弦 4 指
+[
+  {name:'D 弦的音',       tip:'ㄖㄨㄟ 到 ㄌㄚ，大部分都在五線譜裡面',          xp:{g:[62,69]}, seq:[1],     seq2:[1],   time:9,   goal:10},
+  {name:'A 弦的音',       tip:'ㄌㄚ 到 ㄇㄧ，往上爬一點',                        xp:{g:[69,76]}, seq:[1],     seq2:[1],   time:9,   goal:10},
+  {name:'G 弦的音・下加線', tip:'ㄙㄛ 到 ㄖㄨㄟ，住在下加一線和下加二線',        xp:{g:[55,62]}, seq:[1],     seq2:[1],   time:9,   goal:10},
+  {name:'E 弦的音・上加線', tip:'ㄇㄧ 到 ㄒㄧ，ㄌㄚ 住在上加一線',                xp:{g:[76,83]}, seq:[1],     seq2:[1],   time:8.5, goal:10},
+  {name:'下半段',         tip:'從下加二線下面的 ㄙㄛ，爬到 ㄌㄚ',              xp:{g:[55,69]}, seq:[1,1,2], seq2:[1,2], time:8.5, goal:11},
+  {name:'上半段',         tip:'從 ㄌㄚ 一路爬到上加線上面的 ㄒㄧ',              xp:{g:[69,83]}, seq:[1,1,2], seq2:[1,2], time:8.5, goal:11},
+  {name:'整段音域',       tip:'下加二線下面到上加一線上面，全部都會',          xp:{g:[55,83]}, seq:[1,2],   seq2:[1,2], time:8,   goal:12},
+  {name:'魔王：弦音龍王', tip:'整段音域，魔王生氣後一次出更多音',              xp:{g:[55,83]}, seq:[1,2],   seq2:[2,3], time:7.5, goal:14, boss:true},
+].forEach((p,i)=>STAGES.push({id:`clef-${i+1}`, r:ISLAND_RI, n:i+1, seq:p.seq, seq2:p.seq2, boss:!!p.boss, time:p.time, goal:p.goal, xp:p.xp, xname:p.name, xtip:p.tip}));
+MONS.push(
+  {id:'clefG', name:'弦音小精靈', r:ISLAND_RI, c:'#ffb35a', horn:true, hornC:'#fff3a6', spots:true, mv:'float'},
+  {id:'clefF', name:'琴箱小怪',   r:ISLAND_RI, c:'#7a6b9e', cap:true, mv:'stomp'},
+  {id:'clefK', name:'弦音龍王',   r:ISLAND_RI, c:'#c0392b', horn:true, hornC:'#ffd23f', fins:true, finC:'#ffd23f', big:true, crown:true, boss:true, mv:'sway'},
+);
+WEAPONS.push({id:'clefwand', name:'弦音權杖', tag:`${ISLAND_NAME}通關獎勵`, price:0, reward:'clef', draw:'wand', color:'#ffd23f', style:'proj', proj:'note'});
+BADGES.push({id:'clef', m:'弦', name:'弦音勇者', desc:`通過${ISLAND_NAME}全部 8 關`});
+// 這一關的題目池（進階挑戰和弦音島共用）
+function xpPools(xp){ const P={}; if(xp.g) P.g=naturals(...xp.g).map(m=>pitchNote(m,'g')); if(xp.f) P.f=naturals(...xp.f).map(m=>pitchNote(m,'f')); return P }
+const pitchMode = () => S.mode==='solo' && (S.sub==='xtra' || (S.sub==='stage' && S.stage && !!S.stage.xp));
+
+// ================= 版本 30：商店新造型 =================
+SKINS.push(
+  {id:'conductor', name:'小指揮家', tag:'音樂家',   price:0, head:'conductor', a:'#2b2b3a', b:'#e8473d', body:'#2b2b3a', skin:'#ffd9b8', wpn:'wand',   w:'#ffffff'},
+  {id:'octohat',   name:'章魚小帽', tag:'海洋',     price:0, head:'octohat',   a:'#ff7aa8', b:'#ffffff', body:'#5a63c9', skin:'#ffe2c4', wpn:'bubble', w:'#ff9fc0'},
+  {id:'phoenix',   name:'火鳳凰',   tag:'傳說',     price:0, head:'phoenix',   a:'#ff6a2b', b:'#ffd23f', body:'#d9332b', skin:'#f6cfa8', wpn:'spear',  w:'#ffd23f'},
+  {id:'galaxy',    name:'星河法師', tag:'魔法系',   price:0, head:'galaxy',    a:'#2e2a6b', b:'#ffd23f', body:'#3d3a8a', skin:'#ffd9b8', wpn:'wand',   w:'#b58cff'},
+  {id:'dragonkid', name:'小龍騎士', tag:'傳說',     price:0, head:'dragonkid', a:'#4fb35a', b:'#ffd23f', body:'#3f8f4a', skin:'#ffd9b8', wpn:'sword',  w:'#ffe08a'},
+  {id:'clefkn',    name:'弦音魔法師', tag:`${ISLAND_NAME}通關獎勵`, price:0, reward:'clef', head:'clefhat', a:'#6b4fb0', b:'#ffd23f', body:'#4a3d8f', skin:'#ffd9b8', wpn:'wand', w:'#ffd23f'},
+);
+
+// ================= 版本 30：新擊打特效（震波、煙火、星河） =================
+FX.push(
+  {id:'shock',    name:'震波衝擊', tag:'立體', price:0, slash:['#ffffff','#5ce1ff'], parts:['shard','dot'],  cols:['#5ce1ff','#ffffff','#2fa3d6'], snd:'shock',    text:'震飛了！'},
+  {id:'firework', name:'煙火大會', tag:'節慶', price:0, slash:['#fff6c2','#ff5c8a'], parts:['star','dot'],   cols:['#ff5c8a','#ffd23f','#5ce1ff','#7be07b'], snd:'firework', text:'碰碰碰！'},
+  {id:'galaxy',   name:'星河漩渦', tag:'傳說', price:0, slash:['#e9dcff','#6b4fb0'], parts:['star','dot'],   cols:['#b58cff','#ffffff','#5ce1ff'], snd:'galaxy',   text:'吸進星河！'},
+);
 
 // ---------- 每種武器的專屬擊打特效（主題沿用 FX 的顏色、粒子、音效） ----------
 const WFX_FAM = {
@@ -1431,7 +1557,11 @@ const WFX_FAM = {
   dragon:['小龍召喚',[['fire','火焰吐息'],['thunder','雷電吐息'],['meteor','流星吐息']]],
 };
 const WFX=[];
-Object.entries(WFX_FAM).forEach(([fam,[fname,vs]])=>vs.forEach(([theme,name],i)=>WFX.push({id:`${fam}-${theme}`, fam, theme, name, price:[0,300,600][i], tag:`${fname}專屬`})));
+// 版本 30：每種武器多一個第 4 階特效（震波、煙火、星河）
+Object.entries({sword:['shock','震波劍'], hammer:['shock','天崩震波'], spear:['galaxy','星河槍'], candy:['firework','糖果煙火'], wand:['galaxy','星河漩渦'], boomerang:['shock','震波迴旋'],
+  yoyo:['firework','煙火溜溜'], flute:['firework','煙火樂章'], drum:['shock','震波大鼓'], blaster:['galaxy','星河光線'], bubble:['firework','煙火泡泡'], rainbow:['galaxy','星河彩虹'], dragon:['firework','煙火吐息']})
+  .forEach(([fam,v])=>{ if(WFX_FAM[fam]) WFX_FAM[fam][1].push(v) });
+Object.entries(WFX_FAM).forEach(([fam,[fname,vs]])=>vs.forEach(([theme,name],i)=>WFX.push({id:`${fam}-${theme}`, fam, theme, name, price:[0,300,600,900][i], tag:`${fname}專屬`})));
 const famOf = k => ({spoon:'candy',lolli:'candy',cane:'candy'}[k]) || (WFX_FAM[k]?k:'sword');
 
 // ---------- 造型動態效果與價格：[效果, 顏色, 價格] ----------
@@ -1442,6 +1572,7 @@ const AURA = {
   robot:['electric','#5ce1ff',1500], dino:['bubble','#9be07b',1500], pumpkin:['fire','#ff9d1c',1800], viking:['frost','#bfe9ff',2000],
   santa:['frost','#ffffff',2200], flower:['petal','#ffb7cf',2500], bear:['gold','#ffd23f',3000],
   mushroom:['sparkle','#ff8fbf'], elf:['notes','#7be07b'], diver:['bubble','#8fd8ff'], snowp:['frost','#bfe9ff'], starkn:['rainbow','#ffd23f'], maestro:['master','#ffd23f'],
+  conductor:['notes','#ffd23f',1300], octohat:['bubble','#ff8fbf',1400], phoenix:['fire','#ff6a2b',1600], galaxy:['sparkle','#b58cff',1800], dragonkid:['fire','#7be07b',2000], clefkn:['master','#b58cff'],
 };
 SKINS.forEach(s=>{ const a=AURA[s.id]; if(a){ s.aura=a[0]; s.ac=a[1]; if(a[2]!=null && !s.reward) s.price=a[2] } });
 
@@ -1462,7 +1593,8 @@ function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)) }catch(e){} 
 const TDEF = {pin:'1234', url:'', timeMul:1, shopLock:false, unlockAll:false, teamA:'紅隊', teamB:'藍隊'};
 const T = Object.assign({}, TDEF, lsGet('nh-teacher',{}));
 const saveT = () => lsSet('nh-teacher',T);
-const prefs = Object.assign({hint:false, voice:true}, lsGet('nh-prefs',{}));
+const prefs = Object.assign({hint:false, voice:true, style:'3d', mvol:1}, lsGet('nh-prefs',{}));
+const S3D = prefs.style!=='px'; document.body.classList.toggle('s3d', S3D);
 const savePrefs = () => lsSet('nh-prefs',prefs);
 
 // ================= player =================
@@ -1620,11 +1752,16 @@ function sFx(kind, big){ sfx(()=>{
     case 'candy':   arp([1046.5,1318.5,1568,2093],.05,'square',.05); break;
     case 'thunder': noise(.7,.6,0,null,40); osc(55,.7,'sawtooth',.25,0,null,28); noise(.2,.4,.05,null,3000); break;
     case 'rainbow': arp([523.25,587.33,659.25,698.46,783.99,880,987.77,1046.5],.04); break;
+    case 'shock':    osc(70,.5,'sine',.5,0,null,30); noise(.3,.5,0,null,220); osc(330,.18,'square',.07,0,null,80); break;
+    case 'firework': [0,.16,.32].forEach(d=>{ osc(500+Math.random()*300,.14,'sine',.07,d,null,1500); noise(.28,.35,d+.12,null,3200) }); break;
+    case 'galaxy':   osc(196,.7,'sine',.16,0,null,880); [1318.5,1568,1975.5,2637].forEach((f,i)=>osc(f,.35,'sine',.06,.12+i*.07)); break;
     case 'meteor':  noise(.5,.3,0,null,800); [0,.12,.24].forEach(d=>osc(90,.3,'sine',.35,d+.15,null,35)); break;
     default:        noise(.18,.5,0,null,2500); osc(big?1400:1100,.12,'sawtooth',.06,0,null,300);
   }
 }) }
-function duck(sec=.9){ if(!musBus) return; const t=ac.currentTime; musBus.gain.cancelScheduledValues(t); musBus.gain.setValueAtTime(musBus.gain.value,t); musBus.gain.linearRampToValueAtTime(S.music?.15:0,t+.04); musBus.gain.linearRampToValueAtTime(S.music?.55:0,t+sec); }
+const practiceNow = () => { const o=document.getElementById('ovLesson'); return !!(o && !o.hidden) };
+function musLevel(){ return S.music ? .55*(prefs.mvol||1)*(practiceNow()?.4:1) : 0 }
+function duck(sec=.9){ if(!musBus) return; const t=ac.currentTime; musBus.gain.cancelScheduledValues(t); musBus.gain.setValueAtTime(musBus.gain.value,t); musBus.gain.linearRampToValueAtTime(musLevel()*.27,t+.04); musBus.gain.linearRampToValueAtTime(musLevel(),t+sec); }
 
 // ---------- 背景音樂：每個地區一首，怪獸靠近時加速並加入鼓聲 ----------
 const mtof = m => 440*Math.pow(2,(m-69)/12);
@@ -1651,15 +1788,95 @@ const SONGS = {
     L:[72,0,0,76, 79,0,0,76, 77,0,76,0, 74,0,0,0, 72,0,0,76, 79,0,81,79, 77,0,74,0, 72,0,0,0],
     B:[48,0,55,0, 53,0,60,0, 43,0,50,0, 48,0,55,0]},
 };
+SONGS.clef = {tempo:118, lead:'triangle', lv:.075, bass:'triangle', bv:.16, drums:1, bell:true,
+  L:[79,0,84,0, 83,0,79,76, 77,0,81,0, 79,0,0,0, 72,0,76,79, 84,86,84,81, 79,77,76,74, 72,0,0,0],
+  B:[36,43,48,43, 41,48,53,48, 43,50,55,50, 36,43,48,43]};
 const BGM = {playing:false, step:0, next:0, timer:0, danger:0, song:SONGS.calm};
-function setSong(name){ const s=SONGS[name]||SONGS.calm; if(BGM.song!==s){ BGM.song=s; BGM.step=0 } }
+// ---------- 配樂檔案（music/ 資料夾）：載入失敗就自動改用上面的合成音樂 ----------
+const MUS = {buf:{}, loading:{}, meta:null, cur:null, want:null, tense:0, lastSw:0, on:false, jbus:null};
+function musFetch(name){
+  if(MUS.buf[name]) return Promise.resolve(MUS.buf[name]);
+  if(MUS.loading[name]) return MUS.loading[name];
+  return MUS.loading[name] = fetch('music/'+name+'.mp3').then(r=>{ if(!r.ok) throw 0; return r.arrayBuffer() })
+    .then(ab=>new Promise((ok,no)=>ac.decodeAudioData(ab,ok,no)))
+    .then(b=>{ MUS.buf[name]=b; return b }).catch(()=>{ MUS.loading[name]=null; return null });
+}
+function musMeta(name){ const m=MUS.meta; return m&&m[name] }
+function musKeyFor(name){
+  if(S.sub==='song' || S.chal==='beat' && S.sub==='chal') return null;
+  if(name==='calm' || !S.stage || S.sub==='lesson') return 'home_map';
+  if(S.sub==='chal') return S.chal==='bossrun' ? 'boss_shared' : 'challenge_mode';
+  if(S.stage.boss && S.mode!=='team') return 'boss_shared';
+  return REGIONS.some(r=>r.song===name || r.id===name) ? name : 'home_map';
+}
+function musPlayer(name, at, offset){
+  const b=MUS.buf[name], m=musMeta(name); if(!b) return null;
+  const src=ac.createBufferSource(), g=ac.createGain(); src.buffer=b; src.loop=true; src.loopStart=0; src.loopEnd=Math.min(b.duration, m?m.len:b.duration);
+  g.gain.value=0; src.connect(g).connect(musBus); src.start(at, offset%src.loopEnd);
+  return {name, src, g, t0:at-offset, bar:m?m.bar:2};
+}
+function musFadeOut(p, sec){ if(!p) return; const t=ac.currentTime; p.g.gain.cancelScheduledValues(t); p.g.gain.setValueAtTime(p.g.gain.value,t); p.g.gain.linearRampToValueAtTime(0,t+sec); try{ p.src.stop(t+sec+.05) }catch(e){} }
+function musFadeIn(p, sec){ const t=ac.currentTime; p.g.gain.cancelScheduledValues(t); p.g.gain.setValueAtTime(p.g.gain.value,t); p.g.gain.linearRampToValueAtTime(1,t+sec); }
+async function musSet(key){
+  MUS.want=key;
+  if(!ctx()) return;
+  if(!key){ if(MUS.cur){ musFadeOut(MUS.cur,.4); MUS.cur=null } MUS.on=true; return }
+  if(!MUS.meta){ try{ MUS.meta = await (await fetch('music/meta.json')).json() }catch(e){ MUS.meta={} } }
+  if(MUS.cur && MUS.cur.key===key) return;
+  const hasAB = !!musMeta(key+'_a'), a = hasAB ? key+'_a' : key;
+  if(!musMeta(a)) return;
+  const b = await musFetch(a); if(MUS.want!==key) return;
+  if(!b){ MUS.on=false; if(MUS.cur){ musFadeOut(MUS.cur,.4); MUS.cur=null } return }
+  const old=MUS.cur, p=musPlayer(a, ac.currentTime+.05, 0);
+  if(!p) return; p.key=key; p.variant='a'; MUS.tense=0; MUS.lastSw=ac.currentTime;
+  musFadeIn(p, old?1.2:.6); if(old) musFadeOut(old, 1.2);
+  MUS.cur=p; MUS.on=true;
+  if(hasAB) musFetch(key+'_b');
+}
+// 怪獸靠近／血量低／魔王發怒：換成緊張版，並從同一個節拍位置接上
+function musTick(){
+  if(ac && musBus){ const lv=S.sub==='song'?0:musLevel(); if(lv!==MUS.lv){ MUS.lv=lv; if(!MUS.ducking) musBus.gain.setTargetAtTime(lv, ac.currentTime, .25) } }
+  const p=MUS.cur; if(!p||!ac) return;
+  let lowHp=false; try{ lowHp = S.playing && hpMode() && S.hp<=25 }catch(e){}
+  const want = (BGM.danger||lowHp)?1:0, now=ac.currentTime;
+  if(want===MUS.tense || now-MUS.lastSw<4) return;
+  const nm = p.key+(want?'_b':'_a'); if(!musMeta(nm)||!MUS.buf[nm]) return;
+  const pos=Math.max(0, now-p.t0), phrase=p.bar*4, off=pos%phrase;
+  const q=musPlayer(nm, now+.03, off); if(!q) return; q.key=p.key; q.variant=want?'b':'a';
+  musFadeIn(q,1); musFadeOut(p,1); MUS.cur=q; MUS.tense=want; MUS.lastSw=now;
+}
+setInterval(musTick,300);
+const JING = {};
+function jingle(name){
+  if(!ctx()) return; if(!S.sfx) return;
+  musFetch(name).then(b=>{
+    if(!b) return false;
+    if(!MUS.jbus){ MUS.jbus=ac.createGain(); MUS.jbus.gain.value=.9; MUS.jbus.connect(ac.destination) }
+    const src=ac.createBufferSource(); src.buffer=b; src.connect(MUS.jbus); src.start(); duck(b.duration+.2); return true;
+  });
+}
+// 有配樂檔就播檔案；沒有（載入失敗）就退回原本的合成音
+function jingleOr(name, fallback){
+  if(MUS.buf[name]){ jingle(name); return }
+  if(MUS.on){ jingle(name); return }
+  fallback();
+}
+function musPreloadJingles(){ ['win_3star','win_12star','fail','boss_defeat','unlock_island','new_skin','new_record'].forEach(n=>musFetch(n)) }
+function musPreloadIslands(){
+  if(MUS.pre) return; MUS.pre=1; if(!ctx()) return;
+  const list=['meadow_a','forest_a','sea_a','snow_a','castle_a','boss_shared','master_a','clef_a','challenge_mode'];
+  const next=()=>{ const n=list.shift(); if(!n) return; musFetch(n).then(()=>setTimeout(next,600)) };
+  setTimeout(next,1500);
+}
+function setSong(name){ const s=SONGS[name]||SONGS.calm; if(BGM.song!==s){ BGM.song=s; BGM.step=0 } musSet(musKeyFor(name)); }
 function bgmStart(){
   if(BGM.playing || !ctx()) return;
   BGM.playing=true; BGM.step=0; BGM.next=ac.currentTime+.1;
-  musBus.gain.value = S.music?.55:0;
+  musBus.gain.value = musLevel();
   BGM.timer=setInterval(bgmTick,25);
 }
 function bgmTick(){
+  if(MUS.on){ BGM.next=ac.currentTime+.2; return }
   const sg=BGM.song, spb = 60/(sg.tempo + (BGM.danger?22:0))/2;
   while(BGM.next < ac.currentTime+.15){
     const st=BGM.step % sg.L.length, t=BGM.next;
@@ -1732,6 +1949,12 @@ function headDeco(k){
     case 'snowking': front=`<path d="M30 22 L30 6 L36 14 L42 0 L48 12 L54 0 L60 14 L66 6 L66 22Z" fill="${b}" ${L}/><circle cx="48" cy="17" r="3" fill="#fff"/><rect x="26" y="55" width="44" height="9" rx="4" fill="${a}" ${L}/><path d="M60 60 L66 78 L58 76Z" fill="${a}" ${L}/>`; break;
     case 'starknight':back=`<path d="M32 56 L16 104 L80 104 L64 56Z" fill="#5a63c9" ${L}/>`; front=`<path d="M24 38 A24 24 0 0 1 72 38 Z" fill="${a}" ${L}/><path d="M48 10 l3 6 6 .8 -4.5 4.2 1.2 6 -5.7 -3 -5.7 3 1.2 -6 -4.5 -4.2 6 -.8Z" fill="${b}" ${L}/><path d="M28 34 H68" stroke="#5ce1ff" stroke-width="3"/>`; break;
     case 'maestro': { let lv=''; for(let i=0;i<7;i++){ const t=(200+i*23)*Math.PI/180, x=48+27*Math.cos(t), y=38+27*Math.sin(t); lv+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="7" ry="3.6" transform="rotate(${(200+i*23+90)%360} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${a}" ${L}/>` } front=lv+`<path d="M48 0 l3 6 6 .8 -4.5 4.2 1.2 6 -5.7 -3 -5.7 3 1.2 -6 -4.5 -4.2 6 -.8Z" fill="${b}" ${L}/><path d="M36 60 L48 66 L60 60 L56 72 L48 68 L40 72Z" fill="${b}" ${L}/>`; break; }
+    case 'conductor': front=`<rect x="33" y="-8" width="30" height="27" rx="3" fill="${a}" ${L}/><rect x="33" y="11" width="30" height="5" fill="${b}"/><ellipse cx="48" cy="20" rx="25" ry="5" fill="${a}" ${L}/><path d="M38 60 L48 64 L58 60 L58 70 L48 66 L38 70Z" fill="${b}" ${L}/><circle cx="48" cy="65" r="2.6" fill="${b}" ${L}/>`; break;
+    case 'octohat':  back=`<path d="M22 30 Q10 40 16 52 Q20 44 26 40Z M74 30 Q86 40 80 52 Q76 44 70 40Z" fill="${a}" ${L}/>`; front=`<path d="M21 32 Q20 0 48 0 Q76 0 75 32 Q70 26 64 32 Q58 26 52 32 Q46 26 40 32 Q34 26 28 32 Q24 28 21 32Z" fill="${a}" ${L}/><circle cx="38" cy="14" r="5" fill="#fff" ${L}/><circle cx="58" cy="14" r="5" fill="#fff" ${L}/><circle cx="39" cy="15" r="2.2" fill="#2b3550"/><circle cx="59" cy="15" r="2.2" fill="#2b3550"/><circle cx="30" cy="24" r="2" fill="${b}"/><circle cx="66" cy="24" r="2" fill="${b}"/><circle cx="48" cy="24" r="2.4" fill="${b}"/>`; break;
+    case 'phoenix':  back=`<path d="M48 20 Q34 -8 22 -10 Q32 6 40 20Z" fill="${a}" ${L}/><path d="M48 20 Q62 -8 74 -10 Q64 6 56 20Z" fill="${a}" ${L}/><path d="M48 18 Q44 -14 48 -24 Q52 -14 48 18Z" fill="${b}" ${L}/>`; front=`<path d="M26 30 Q48 14 70 30 L68 24 Q48 10 28 24Z" fill="${b}" ${L}/><circle cx="48" cy="20" r="4" fill="${a}" ${L}/>`; break;
+    case 'galaxy':   back=`<circle cx="48" cy="40" r="28" fill="${a}" ${L}/>`; front=`<path d="M22 36 Q48 -2 74 36 Q48 20 22 36Z" fill="${a}" ${L}/><path d="M38 -2 Q48 -20 62 -4 Q52 -10 46 2Z" fill="${a}" ${L}/>${[[30,22,2.2],[44,12,3],[62,18,2],[54,6,1.6],[70,30,1.8],[36,6,1.4]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${b}"/>`).join('')}<path d="M58 30 l1.6 3.4 3.6 .4 -2.7 2.4 .8 3.6 -3.3 -1.8 -3.3 1.8 .8 -3.6 -2.7 -2.4 3.6 -.4Z" fill="#fff"/>`; break;
+    case 'dragonkid':back=`<circle cx="48" cy="40" r="28" fill="${a}" ${L}/><path d="M30 20 Q18 2 26 -8 Q30 8 38 16Z M66 20 Q78 2 70 -8 Q66 8 58 16Z" fill="${b}" ${L}/>`; front=cap+`<path d="M30 25 l4 5 4 -5 4 5 4 -5 4 5 4 -5 4 5 4 -5" fill="#fff" stroke="#2b3550" stroke-width="1.4"/><path d="M76 28 Q88 30 86 42 Q80 36 74 38Z" fill="${a}" ${L}/>`; break;
+    case 'clefhat':  front=`<path d="M25 28 Q40 -2 54 -28 Q58 -2 71 28Z" fill="${a}" ${L}/><ellipse cx="48" cy="27" rx="31" ry="6.5" fill="${a}" ${L}/><rect x="30" y="20" width="36" height="5" rx="2" fill="${b}"/><path d="M53 -12 Q62 -6 54 2 Q44 8 50 16 Q56 22 48 24 Q42 24 44 18" fill="none" stroke="${b}" stroke-width="3" stroke-linecap="round"/><circle cx="54" cy="-14" r="3" fill="${b}"/>`; break;
     case 'bear':    back=`<circle cx="29" cy="18" r="10" fill="${a}" ${L}/><circle cx="67" cy="18" r="10" fill="${a}" ${L}/><circle cx="29" cy="18" r="5" fill="${b}"/><circle cx="67" cy="18" r="5" fill="${b}"/><circle cx="48" cy="40" r="28" fill="${a}" ${L}/>`; front=cap; break;
   }
   const face = k.head==='ninja'
@@ -1898,7 +2121,7 @@ function weaponRig(k){
   return {hand, hip, pet};
 }
 const KNIGHT_HELM = id => `<path d="M-40 -100 Q-40 -140 2 -140 Q44 -140 42 -100 Q36 -106 30 -108 L28 -116 Q2 -122 -26 -114 L-30 -104 Q-36 -104 -40 -100Z" fill="url(#${id}h)" ${RS}/><path d="M-30 -112 Q2 -124 30 -112" fill="none" stroke="#8796ab" stroke-width="3"/><path d="M-2 -138 L-2 -116" stroke="#8796ab" stroke-width="3"/><path d="M-10 -126 Q-22 -136 -18 -124" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>`;
-const NO_HAIR = new Set(['astro','robot','diver','ninja','hood','santa','bear','dino','tiara']);
+const NO_HAIR = new Set(['astro','robot','diver','ninja','hood','santa','bear','dino','tiara','octohat','galaxy','dragonkid']);
 let rgUid=0;
 function heroVec(k){
   const id='rg'+(++rgUid);
@@ -2261,6 +2484,7 @@ const PX_OL=[43,34,56];
 const PXREG=new Map(); let pxN=0;
 const PXCACHE=new Map();                              // 同一個造型只轉一次
 function pxWrap(vec, kind){
+  if(S3D) return vec;   // 版本 30：立體風格用平滑的向量角色（關節動畫一直動）
   const id='px'+(++pxN); PXREG.set(id,{vec,kind});
   const f=kind==='mon'?PXF_MON:PXF_HERO;
   return vec.replace(/<svg([^>]*)>/, `<svg$1><g class="pxvec">`).replace(/<\/svg>\s*$/, `</g><image class="pxi" data-px="${id}" x="${f[0]}" y="${f[1]}" width="${f[2]}" height="${f[3]}" preserveAspectRatio="none" image-rendering="optimizeSpeed" style="image-rendering:pixelated"/></svg>`);
@@ -2473,6 +2697,19 @@ const rnd2=(a,b)=>a+Math.random()*(b-a);
 // ---- 像素爆炸火花（24×24 小畫布，一格一格長大） ----
 function pxBoom(box, x, y, size, cols, frames=5, ms=55){
   if(reduce) return;
+  if(S3D){   // 版本 30：立體風格用柔和的發光爆炸，不用像素火花
+    const c0=cols[0]||'#ffd23f', c2=cols[2]||c0;
+    const g=fxEl(box, `<div style="width:100%;height:100%;border-radius:50%;background:radial-gradient(circle,#fff 0 26%,${c0} 48%,transparent 74%)"></div>`, x, y, size*2.2, size*2.2, 5);
+    fxAnim(g,[{transform:'scale(.2)',opacity:1},{transform:'scale(1.1)',opacity:1,offset:.3},{transform:'scale(1.6)',opacity:0}],{duration:480});
+    const rg=fxEl(box, `<div style="width:100%;height:100%;border-radius:50%;border:6px solid ${c2};box-shadow:0 0 16px ${c0},inset 0 0 10px ${c0}"></div>`, x, y, size*1.1, size*1.1, 5);
+    fxAnim(rg,[{transform:'scale(.3)',opacity:1},{transform:'scale(2.8)',opacity:0}],{duration:440});
+    for(let i=0;i<8;i++){
+      const a=i*45+(Math.random()*18-9), len=size*(.9+Math.random()*.6);
+      const sp=fxEl(box, `<div style="width:100%;height:100%;border-radius:5px;background:linear-gradient(90deg,#fff,${c0} 55%,transparent)"></div>`, x+Math.cos(a*Math.PI/180)*len*.5, y+Math.sin(a*Math.PI/180)*len*.5, len, 7, 5);
+      fxAnim(sp,[{transform:`rotate(${a}deg) scaleX(.1)`,opacity:1},{transform:`rotate(${a}deg) scaleX(1)`,opacity:1,offset:.4},{transform:`rotate(${a}deg) scaleX(1.15) scaleY(.2)`,opacity:0}],{duration:380});
+    }
+    return;
+  }
   const N=24, cv=document.createElement('canvas'); cv.width=N; cv.height=N; cv.className='pxboom';
   const d=document.createElement('div'); d.className='wfx'; Object.assign(d.style,{left:(x-size/2)+'px', top:(y-size/2)+'px', width:size+'px', height:size+'px', zIndex:5});
   d.appendChild(cv); box.appendChild(d);
@@ -2599,6 +2836,32 @@ function themeHit(box, x, y, fx, big, opt={}){
         fxAnim(d,[{transform:'scale(.2)',opacity:1},{transform:`scale(${3+i*.25})`,opacity:0}],{duration:620,delay:i*45}) });
       break;
     }
+    case 'shock': {
+      for(let i=0;i<3;i++){ const d=fxEl(box, `<svg viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="46" ry="14" fill="none" stroke="${['#5ce1ff','#ffffff','#2fa3d6'][i]}" stroke-width="${7-i*2}"/></svg>`, x, ground, 90*k, 90*k, 3);
+        fxAnim(d,[{transform:'scale(.2)',opacity:1},{transform:`scale(${2.4+i*.5})`,opacity:0}],{duration:520+i*90, delay:i*80}) }
+      const pil=fxEl(box, `<div style="width:100%;height:100%;border-radius:40%;background:linear-gradient(transparent,rgba(92,225,255,.85),#fff)"></div>`, x, ground-60*k, 30*k, 120*k, 3);
+      fxAnim(pil,[{transform:'scaleY(0)',transformOrigin:'50% 100%',opacity:1},{transform:'scaleY(1.1)',transformOrigin:'50% 100%',opacity:.9,offset:.35},{transform:'scaleY(1.2) scaleX(.2)',transformOrigin:'50% 100%',opacity:0}],{duration:520});
+      if(mon) tint('brightness(1.6) hue-rotate(160deg)',360);
+      break;
+    }
+    case 'firework': {
+      [[-38,-30,0],[30,-44,140],[0,-12,280]].forEach(([dx,dy,dl],j)=>{
+        const cx=x+dx*k, cy=y+dy*k, col=fx.cols[j%fx.cols.length];
+        const rk=fxEl(box, `<div style="width:100%;height:100%;border-radius:3px;background:linear-gradient(${col},transparent)"></div>`, cx, cy+40*k, 5, 26*k, 5);
+        fxAnim(rk,[{transform:'translateY(30px)',opacity:1},{transform:'translateY(-40px)',opacity:0}],{duration:200, delay:dl});
+        for(let i=0;i<10;i++){ const a=i*Math.PI/5, d=fxEl(box, partHTML(i%2?'star':'dot', fx.cols[(i+j)%fx.cols.length]), cx, cy, 12*k, 12*k, 5);
+          fxAnim(d,[{transform:'translate(0,0) scale(.2)',opacity:1},{transform:`translate(${Math.cos(a)*42*k}px,${Math.sin(a)*42*k}px) scale(1)`,opacity:1,offset:.55},{transform:`translate(${Math.cos(a)*50*k}px,${Math.sin(a)*50*k+18}px) scale(.5)`,opacity:0}],{duration:640, delay:dl+180}) }
+      });
+      break;
+    }
+    case 'galaxy': {
+      const sw=fxEl(box, `<svg viewBox="0 0 100 100"><path d="M50 50 m0 -6 a6 6 0 1 1 -6 6 a12 12 0 1 1 12 12 a20 20 0 1 1 -20 -20 a30 30 0 1 1 30 30" fill="none" stroke="#b58cff" stroke-width="5" stroke-linecap="round" opacity=".85"/><path d="M50 50 m0 -6 a6 6 0 1 1 -6 6 a12 12 0 1 1 12 12 a20 20 0 1 1 -20 -20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>`, x, y, 120*k, 120*k, 3);
+      fxAnim(sw,[{transform:'rotate(0deg) scale(1.3)',opacity:0},{transform:'rotate(-200deg) scale(1)',opacity:1,offset:.4},{transform:'rotate(-420deg) scale(.15)',opacity:0}],{duration:760});
+      for(let i=0;i<12;i++){ const a=i*Math.PI/6, r=60*k, d=fxEl(box, partHTML('star', fx.cols[i%3]), x, y, 13*k, 13*k, 5);
+        fxAnim(d,[{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px) scale(1)`,opacity:0},{transform:`translate(${Math.cos(a+1)*r*.6}px,${Math.sin(a+1)*r*.6}px) scale(1)`,opacity:1,offset:.4},{transform:`translate(${Math.cos(a+2.4)*4}px,${Math.sin(a+2.4)*4}px) scale(.2)`,opacity:0}],{duration:720, delay:i*18}) }
+      if(mon) tint('brightness(1.4) hue-rotate(250deg)',420);
+      break;
+    }
     case 'meteor': {
       setTimeout(()=>{ for(let i=0;i<8;i++){ const d=fxEl(box,'',x+rnd2(-24,24), ground, 12, 12); d.style.background='rgba(240,232,210,.95)'; d.style.borderRadius='50%';
         fxAnim(d,[{transform:'translate(0,0) scale(.5)',opacity:.9},{transform:`translate(${rnd2(-50,50)}px,${-rnd2(10,30)}px) scale(1.6)`,opacity:0}],{duration:600}) } }, 380);
@@ -2626,7 +2889,7 @@ function drawStaff(seq, states=[], active=-1){
   if(S.clef==='f' && S.playing) el('path',Object.assign(clefAt('f',26,yOf(6),GAP),{fill:'#2b3550'}));
   else el('path',Object.assign(clefAt('g',26,yOf(2),GAP),{fill:'#2b3550'}));
   if((prefs.hint || S.tempHint) && !noHintNow() && S.sub==='violin') vHintDraw();
-  else if((prefs.hint || S.tempHint) && !noHintNow() && S.sub==='xtra') xHintDraw();
+  else if((prefs.hint || S.tempHint) && !noHintNow() && pitchMode()) xHintDraw();
   else if((prefs.hint || S.tempHint) && !noHintNow()){
     el('line',{x1:74,x2:100,y1:yOf(-2),y2:yOf(-2),stroke:'#e8473d','stroke-width':2.2,'stroke-dasharray':'4 3'});
     el('ellipse',{cx:87,cy:yOf(-2),rx:7.5,ry:5.4,fill:'none',stroke:'#e8473d','stroke-width':2,'stroke-dasharray':'3 2'});
@@ -2718,6 +2981,12 @@ function setScene(ri){
     s+=`<path d="M680 200 L880 60 L1080 200Z" fill="#a9c7e0"/><path d="M836 92 L880 60 L924 92 L900 86 L880 100 L860 86Z" fill="#fff"/>`;
     for(let k=0;k<9;k++){ const x=k*120+r()*40; s+=`<path d="M${x} 196 L${x+20} 150 L${x+40} 196Z" fill="#3f7a5a"/><path d="M${x+6} 170 L${x+20} 150 L${x+34} 170Z" fill="#fff"/>` }
     wx='snow';
+  }else if(R.id==='clef'){
+    s=`<circle cx="840" cy="50" r="30" fill="#fff4cf" opacity=".9"/>`;
+    s+=`<ellipse cx="500" cy="215" rx="640" ry="70" fill="#c9b6f0" opacity=".7"/>`;
+    [[150,92,62],[470,70,46],[760,100,70],[930,60,34]].forEach(([x,y,w],j)=>{ s+=`<g opacity="${j===3?.7:.95}"><path d="M${x-w} ${y} Q${x} ${y-12} ${x+w} ${y} L${x+w*.45} ${y+w*.35} L${x+w*.1} ${y+w*.8} L${x-w*.2} ${y+w*.45} L${x-w*.55} ${y+w*.3}Z" fill="${['#8d6fd1','#7a5cc4','#9b80db','#8d6fd1'][j]}"/><path d="M${x-w} ${y} Q${x} ${y-12} ${x+w} ${y} Q${x} ${y+6} ${x-w} ${y}Z" fill="#9be07b"/><rect x="${x-3}" y="${y-w*.5}" width="5" height="${w*.45}" fill="#6b4a2f"/><circle cx="${x}" cy="${y-w*.55}" r="${w*.22}" fill="#5aa36a"/></g>` });
+    for(let k=0;k<5;k++){ const x=60+k*120+r()*30, y=40+r()*40; s+=`<g stroke="#fff" stroke-width="2" opacity=".5">${[0,1,2,3,4].map(i=>`<line x1="${x}" x2="${x+90}" y1="${y+i*6}" y2="${y+i*6}"/>`).join('')}</g><ellipse cx="${x+30+r()*30}" cy="${y+6+Math.floor(r()*4)*6}" rx="5" ry="4" fill="#fff" opacity=".8"/>` }
+    wx='note';
   }else if(R.id==='master'){
     for(let k=0;k<40;k++) s+=`<circle cx="${(r()*1000).toFixed(0)}" cy="${(r()*120).toFixed(0)}" r="${(r()*1.8+.6).toFixed(1)}" fill="#fff" opacity="${(r()*.6+.3).toFixed(2)}"/>`;
     s+=`<path d="M0 60 Q250 10 500 50 T1000 40" fill="none" stroke="#5fd0c4" stroke-width="18" opacity=".18"/><path d="M0 80 Q300 30 600 70 T1000 60" fill="none" stroke="#b58cff" stroke-width="14" opacity=".16"/>`;
@@ -2802,13 +3071,54 @@ function renderMon(enraged){
   const cl=$('monster').classList, mv=m.mv||MON_MV[m.id]; [...cl].forEach(c=>{ if(c.startsWith('mv-')) cl.remove(c) }); if(mv) cl.add('mv-'+mv);
 }
 const HEART='<svg viewBox="0 0 24 22"><path d="M12 21 C3 14 1 9 3.5 5 C6 1.5 10.5 2.5 12 6 C13.5 2.5 18 1.5 20.5 5 C23 9 21 14 12 21Z" fill="#e8473d" stroke="#2b3550" stroke-width="2" stroke-linejoin="round"/></svg>';
-const stageLives = () => (S.mode==='solo' && (S.sub==='stage' || S.sub==='chal') && S.stage && S.stage.lives) || 0;
+// ===== 版本 31：血條模式（一般關卡、魔王關、達人之島；挑戰模式仍用愛心） =====
+const hpMode = () => S.mode==='solo' && S.sub==='stage' && !!S.stage;
+const HERO_HITS = 5;   // 一般關卡：答錯幾次會倒下（夥伴救起來，不算失敗）
+const heroDmg = () => 100/((S.stage&&S.stage.lives)||HERO_HITS);
+const canFail = () => !!(S.stage && (S.stage.boss || S.stage.lives));   // 魔王關、達人之島才會真的失敗
+function setBar(el, pct, cls){
+  const f=el.querySelector('.fill'), g=el.querySelector('.ghost'), bar=el.querySelector('.hpbar');
+  const v=Math.max(0,Math.min(100,pct)); f.style.width=v+'%'; g.style.width=v+'%'; bar.setAttribute('aria-valuenow',Math.round(v));
+  if(cls!=null){ el.classList.toggle('mid', cls==='mid'); el.classList.toggle('low', cls==='low') }
+}
+function hpHud(){
+  const on=hpMode(); $('vs').hidden=!on; document.body.classList.toggle('hpmode', on);
+  if(!on) return;
+  const st=S.stage, g=goal(), m=curMon();
+  const mp=Math.max(0,100-S.power/g*100);
+  $('hpMon').classList.toggle('boss', !!st.boss);
+  $('hpMonName').textContent = m.name + (st.boss&&S.phase2?'（生氣了）':'');
+  setBar($('hpMon'), mp);
+  const hp=Math.max(0,S.hp);
+  $('hpHeroName').textContent = player.name||'訪客';
+  $('hpHeroNum').textContent = '';
+  setBar($('hpHero'), hp, hp<=25?'low':hp<=55?'mid':'');
+}
+function hpHit(who){
+  const el=$(who==='hero'?'hpHero':'hpMon'); el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit');
+}
+// 勇者被打：回傳 true 代表這一局失敗了
+async function heroHurt(){
+  S.hp=Math.max(0,S.hp-heroDmg()); hpHud(); hpHit('hero');
+  if(S.hp>0) return false;
+  if(canFail()) return true;
+  // 一般關卡：夥伴把勇者救起來，血回一半，這一關最多拿 2 顆星
+  S.rescued++; S.hp=50;
+  const h=centerOf($('hero'));
+  sfx(()=>[523.25,659.25,783.99].forEach((f,i)=>osc(f,.25,'triangle',.14,i*.12)));
+  say('夥伴把你扶起來了！再加油！','good'); fxText('救起來了！', h.x, h.y-h.h*.7, 'gold');
+  rigPlay($('heroBod'),'victory'); petCheer('big');
+  await wait(900); hpHud();
+  return false;
+}
+const stageLives = () => (S.mode==='solo' && S.sub==='chal' && S.stage && S.stage.lives) || 0;
 function renderLives(breakOne){
   const el=$('lives'), max=stageLives();
   el.hidden=!max; if(!max) return;
   el.innerHTML=Array.from({length:max},(_,i)=>`<span class="${i<S.lives?'':'lost'}${breakOne&&i===S.lives?' break':''}">${HEART}</span>`).join('');
 }
 function hud(){
+  hpHud();
   if(S.mode==='team'){
     const g=goal();
     ['A','B'].forEach(t=>{ const d=S.team[t]; $('t'+t+'fill').style.width=Math.min(100,d.power/g*100)+'%'; $('t'+t+'cb').textContent=d.combo>1?`${d.combo}連`:'' });
@@ -2868,24 +3178,30 @@ function checkCollect(){
   if(save.fxOwned.filter(id=>WFX.some(x=>x.id===id&&x.price>0)).length>=3) award('fx3');
   if(MONS.every(m=>save.dex[m.id])) award('dex');
   if(REGIONS.some((R,ri)=>STAGES.filter(s=>s.r===ri).every(s=>(save.prog[s.id]||0)>=3))) award('stars');
-  if(LESSONS.every(l=>save.practice[l.id])) award('practice');
+  if([...LESSONS, ...XLESSONS].every(l=>save.practice[l.id])) award('practice');
   if(SONG_LIST.every(s=>save.songs[s.id])) award('song');
   if(save.pets.length) award('pet');
 }
 
 // ================= 攻擊 =================
+// 版本 30：立體風格的鏡頭衝擊（背景和地面往前推一下）
+function camPunch(big){
+  if(!S3D || reduce) return;
+  const k=big?1.1:1.05, r=big?-1.2:-.6;
+  [$('decor'), document.querySelector('#scene .ground')].forEach(e=>{ if(e) e.animate([{scale:'1'},{scale:String(k), rotate:r+'deg', offset:.3},{scale:'1', rotate:'0deg'}],{duration:big?420:300, easing:'ease-out'}) });
+}
 function impact(big, fx, dir, slash, kind){
   const m=centerOf($('monster')); rigPlay($('monBod'),'hurt');
   sFx(fx.snd,big); sHit(big);
   weaponImpact(kind||'sword', m, big, dir);
   fxExtra($('scene'), m.x, m.y, fx);
-  if(slash) slashFx(m.x, m.y, big, fx);
-  flash(big?.6:.35, 140); shake(big?16:9, big?420:300);
-  fxBurst($('scene'), m.x, m.y, big?20:12, fx, big?110:80);
+  if(slash || S3D) slashFx(m.x, m.y, true, fx);
+  flash(big?.7:.45, 150); shake(big?18:11, big?440:320);
+  fxBurst($('scene'), m.x, m.y, (big?20:12)*(S3D?1.6:1)|0, fx, big?120:90);
   $('monBod').animate([{transform:'translateX(0)',filter:'brightness(3) saturate(0)'},{transform:`translateX(${dir*(big?40:24)}px) rotate(${dir*14}deg) scale(1.1,.85)`,filter:'brightness(2.2) saturate(.2)',offset:.25},{transform:`translateX(${dir*8}px) rotate(${-dir*4}deg)`,filter:'none',offset:.6},{transform:'translateX(0)',filter:'none'}],{duration:520,easing:'ease-out'});
   fxText(big?'會心一擊！':fx.text, m.x, m.y-m.h*.6, big?'gold':'');
   themeHit($('scene'), m.x, m.y, fx, big, {ground:m.bottom-6, mon:$('monBod')});
-  hitStop(big?120:70);
+  hitStop(big?120:70); camPunch(big);
   comboFx($('scene'), m.x, m.y-m.h*.3, S.mode==='solo'?S.combo:0, big);
 }
 // ---------- 每種武器自己的擊打效果 ----------
@@ -3007,6 +3323,7 @@ function spawnProj(kind, from, to, dur, delay, size, back){
   a.onfinish=()=>d.remove();
 }
 async function heroAttack(big, heroEl=$('hero'), dir=1){
+  monHide();
   const hb=heroEl.querySelector('.bod'), h=centerOf(heroEl), m=centerOf($('monster'));
   const W = S.mode==='team' ? {style:'melee'} : effWeapon();
   rigPlay(hb, atkPose());
@@ -3139,14 +3456,15 @@ function noteOrbs(target, lead, only){
       K.push({transform:`translate(${(bx-x0).toFixed(1)}px,${(by-y0).toFixed(1)}px) scale(${(.75+.55*Math.sin(u*Math.PI)).toFixed(2)})`});
     }
     notePing(i);
-    const os=Math.max(22, Math.min(40, r.width*1.5)), orb=flyDot(x0,y0,os,col,'orb');
+    const os=Math.max(22, Math.min(40, r.width*1.5))*(S3D?1.35:1), orb=flyDot(x0,y0,os,col,'orb');
     orb.animate(K,{duration:dur,delay,easing:ease,fill:'both'}).onfinish=()=>{
       orb.remove();
       if(!target.isConnected) return;
-      const m=centerOf(target); ringAt(m.x,m.y,col,40,{dur:360,w:8,grow:2.4}); burst(m.x,m.y,5,[col,'#fff'],44,[5,9]);
+      const m=centerOf(target); ringAt(m.x,m.y,col,S3D?60:40,{dur:380,w:8,grow:2.6}); burst(m.x,m.y,S3D?9:5,[col,'#fff'],S3D?62:44,[5,10]);
     };
-    for(let g=1;g<=3;g++){
-      const tr=flyDot(x0,y0,os*(1-g*.2),col,'orb tr'); tr.style.opacity=.55-g*.13;
+    const NT=S3D?5:3;
+    for(let g=1;g<=NT;g++){
+      const tr=flyDot(x0,y0,os*(1-g*(S3D?.15:.2)),col,'orb tr'); tr.style.opacity=.6-g*(S3D?.1:.13);
       tr.animate(K,{duration:dur,delay:delay+g*45,easing:ease,fill:'both'}).onfinish=()=>tr.remove();
     }
   });
@@ -3186,10 +3504,11 @@ function moodTick(){
   const ha=RG.actors.get($('heroBod')), ma=RG.actors.get($('monBod'));
   const solo=S.playing && S.mode==='solo' && !anyOverlay();
   const fight=solo && S.sub!=='song' && !(S.sub==='chal' && S.chal==='beat');
-  const danger=fight && !reduce && (S.mon-1<=S.hero || (stageLives()>0 && S.lives===1));
+  const danger=fight && !reduce && (S.mon-1<=S.hero || (stageLives()>0 && S.lives===1) || (hpMode() && S.hp<=25));
   const up=solo && S.combo>=5;
   let weak=false;
   if(fight && S.stage && S.sub!=='raid' && !(S.sub==='chal' && S.chal!=='bossrun')){ const p=S.power/goal(); weak = S.stage.boss ? (S.phase2 && p>=.8) : p>=.66 }
+  if(hpMode() && !reduce) weak = weak || S.power/goal()>=.8
   if(reduce) weak=false;
   if(ha) ha.mood = danger?'dn':(up?'up':'');
   if(ma) ma.mood = weak?'weak':'';
@@ -3345,8 +3664,9 @@ async function chalEnd(reason){
   const kind=S.chal, C=CHAL[kind], score=kind==='bossrun'?S.bossN:S.cq, old=(save.rec[kind] && save.rec[kind].v)||0, isNew=score>old;
   if(isNew) save.rec[kind]={v:score, ri:S.chalRi, d:today()};
   const good = reason!=='hearts';
-  if(good){ sFan(); rigPlay($('heroBod'),'victory') }
+  if(good){ if(!(isNew&&score>0)) sFan(); rigPlay($('heroBod'),'victory') }
   else{ sfx(()=>[392,349.23,329.63].forEach((f,i)=>osc(f,.3,'triangle',.18,i*.2))); rigPlay($('heroBod'),'sad') }
+  if(isNew && score>0) jingleOr('new_record', sFan);
   if(isNew && score>0) broadcast(`在挑戰模式「${C.name}」創下新紀錄：${score} ${C.unit}！`);
   const rg = kind==='bossrun' ? '' : `（${CHAL_RANGE[S.chalRi]}）`;
   commit({name:player.name||'訪客', mode:'挑戰・'+C.name, level:`${score} ${C.unit}${rg}`, right:S.right, wrong:S.wrong, best:S.best, stars:isNew&&score>0?'新紀錄':'', coins:S.earned, missed:missedText()}, S.sess);
@@ -3524,7 +3844,7 @@ function spawnEmber(r, heat){
   e.animate([{transform:'translate(0,0)',opacity:1},{transform:`translate(${(Math.random()*2-1)*24}px,${-20-Math.random()*40*(.5+heat)}px)`,opacity:0}],{duration:600+Math.random()*500,easing:'ease-out'}).onfinish=()=>e.remove();
 }
 function say(t,kind){ const m=$('msg'); m.textContent=t; m.className='msg '+kind; m.hidden=false }
-const labelState = k => { const n=NOTES[k]; return {color:colorOf(k), label:n.pitch?(S.sub==='violin'?n.solf:n.zy):zyName(k)} };
+const labelState = k => { const n=NOTES[k]; return {color:colorOf(k), label:n.pitch?n.zy:zyName(k)} };
 
 // ---------- 單人 ----------
 async function answer(k,btn){
@@ -3556,8 +3876,8 @@ async function answer(k,btn){
     const c=$('combo'); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
     hud(); petCheer(S.combo%5===0?'star':(big?'big':'ok'));
     noteOrbs($('monster'), atkLead());
-    await heroAttack(big);
-    if(S.sub!=='song') monSay('hit', big?.6:.3);
+    await heroAttack(big); if(hpMode()) hpHit('mon');
+    if(S.sub!=='song') setTimeout(()=>{ if(S.playing) monSay('hit', big?.6:.3) }, 520);
     if(S.sub==='song'){ await wait(120); await wait(playMelody(S.song.parts[S.chunk-1])*1000) }
     const coins=RW.note*len+(big?RW.crit:0); addCoins(coins);
     const h=centerOf($('hero')); fxText(`+${coins}`, h.x, h.y-h.h*.7, 'gold');
@@ -3588,10 +3908,12 @@ async function answer(k,btn){
       await wait(500);
     }else{
       if(stageLives()){ S.lives--; renderLives(true); sfx(()=>{ osc(330,.2,'square',.1); osc(220,.3,'square',.1,.15) }) }
+      const hpWas=hpMode(); if(hpWas) sfx(()=>{ osc(330,.2,'square',.1); osc(220,.3,'square',.1,.15) });
       await monsterAdvance(S.mon-1<=S.hero);
       monSay('taunt', .55);
       if(S.phase2 && S.mon-1>S.hero){ await wait(120); await monsterAdvance(false) }
-      if(stageLives() && S.lives<=0){ await (S.sub==='chal'?chalEnd('hearts'):stageFail()); return }
+      if(hpWas){ if(await heroHurt()){ await stageFail(); return } }
+      else if(stageLives() && S.lives<=0){ await (S.sub==='chal'?chalEnd('hearts'):stageFail()); return }
     }
     S.seq.forEach((kk,i)=>setTimeout(()=>sNote(NOTES[kk].f), i*450));
     if(chalFast()){ await wait(1300); if(S.playing) nextQ(); return }   // 限時衝刺：看一下正確答案就自動下一題
@@ -3692,7 +4014,8 @@ const KIND_NAME={skin:'造型',wpn:'武器',fx:'擊打特效'};
 
 // ================= 過關 =================
 const starsFor = (r,w) => { const acc=r/Math.max(1,r+w); return acc>=.9?3:acc>=.7?2:1 };
-const stageLabel = st => `${REGIONS[st.r].name} ${st.r+1}-${st.n}`;
+const regionNum = ri => REGIONS[ri].master ? '★' : REGIONS.slice(0,ri+1).filter(x=>!x.master).length;   // 版本 30：達人之島不算號碼，雙譜島是第 6 區
+const stageLabel = st => `${REGIONS[st.r].name} ${regionNum(st.r)}-${st.n}`;
 function nextStageOf(st){ const i=STAGES.indexOf(st); return STAGES[i+1]||null }
 function showWin(o){
   $('btnAgain').hidden=false; $('btnAgain').textContent='再玩一次'; $('btnNextLv').textContent='下一關 ▶';
@@ -3712,10 +4035,11 @@ function showWin(o){
 }
 async function win(){
   S.playing=false;
-  await monsterDefeat(); sFan(); setTimeout(()=>{ rigPlay($('heroBod'),'victory'); if(S.mode==='team') rigPlay($('hero2Bod'),'victory') },500);
-  const st=S.stage, R=REGIONS[st.r], stars=starsFor(S.right,S.wrong), m=curMon();
+  await monsterDefeat(); setTimeout(()=>{ rigPlay($('heroBod'),'victory'); if(S.mode==='team') rigPlay($('hero2Bod'),'victory') },500);
+  const st=S.stage, R=REGIONS[st.r], stars=Math.min(starsFor(S.right,S.wrong), S.rescued?2:3), m=curMon();
   const tierBefore=tierOf(rankScore()), firstClear=!save.prog[st.id], newMon=!save.dex[m.id];
   save.prog[st.id]=Math.max(save.prog[st.id]||0,stars);
+  { const firstBoss = st.boss && !save.cleared.includes(R.id); jingleOr(firstBoss?'unlock_island':st.boss?'boss_defeat':stars===3?'win_3star':'win_12star', sFan) }
   addCoins(stars*RW.star + (st.boss?RW.boss:0));
   save.dex[m.id]=(save.dex[m.id]||0)+1;
   award('win1'); if(S.wrong===0) award('perfect');
@@ -3732,6 +4056,7 @@ async function win(){
   }
   if(st.boss && R.id==='castle') award('boss');
   if(st.boss && R.id==='master') award('master');
+  if(st.boss && R.id==='clef') award('clef');
   checkCollect();
   const tierAfter=tierOf(rankScore());
   if(firstClear) broadcast(st.boss ? `打敗了${m.name}，通過${R.name}！` : `通過了 ${stageLabel(st)}！`);
@@ -3748,10 +4073,10 @@ async function stageFail(){
   S.playing=false; stopTimer();
   const st=S.stage, m=curMon();
   $('monBod').animate([{transform:'translateY(0)'},{transform:'translateY(-12%) scale(1.1)'},{transform:'translateY(0)'},{transform:'translateY(-12%) scale(1.1)'},{transform:'translateY(0)'}],{duration:900});
-  sfx(()=>[392,349.23,329.63,261.63].forEach((f,i)=>osc(f,.35,'triangle',.2,i*.22))); monSay('win'); rigPlay($('heroBod'),'sad');
+  jingleOr('fail', ()=>sfx(()=>[392,349.23,329.63,261.63].forEach((f,i)=>osc(f,.35,'triangle',.2,i*.22)))); monSay('win'); rigPlay($('heroBod'),'sad');
   commit({name:player.name||'訪客', mode:st.r===5?'達人（失敗）':'魔王（失敗）', level:stageLabel(st), right:S.right, wrong:S.wrong, best:S.best, stars:'', coins:S.earned, missed:missedText()}, S.sess);
   await wait(1000);
-  showWin({title:st.r===5?`挑戰失敗！${m.name}太強了`:`差一點點！${m.name}這次贏了`, stat:`<span>${stageLabel(st)}</span><span>答對 ${S.right} 個音</span><span>愛心用完了</span>`});
+  showWin({title:st.r===5?`挑戰失敗！${m.name}太強了`:`差一點點！${m.name}這次贏了`, stat:`<span>${stageLabel(st)}</span><span>答對 ${S.right} 個音</span><span>血量用完了</span>`});
   $('btnNextLv').hidden=true; $('btnAgain').textContent='再挑戰一次';
 }
 async function teamWin(t){
@@ -3767,11 +4092,12 @@ async function teamWin(t){
 function stageUnlocked(st){
   if(T.unlockAll || save.god) return true;
   const i=STAGES.indexOf(st); if(i<=0) return true;
+  if(st.r===ISLAND_RI && st.n===1) return !!save.prog['castle-5'];
   return !!save.prog[STAGES[i-1].id];
 }
 function resetRound(ri, monId){
-  ctx(); bgmStart(); setSong(REGIONS[ri].song);
-  Object.assign(S,{region:ri,power:0,combo:0,best:0,right:0,wrong:0,hero:0,mon:LANE,seq:[],pos:0,states:[],last:null,busy:false,earned:0,sess:{},phase2:false,monId,playing:true,lives:0,pool:null,poolFn:null,clef:'g',timeBoost:1,tempHint:false,shield:false,petUsed:false,powerBoost:1,freezeUntil:0,ear:false});
+  ctx(); bgmStart(); setSong(REGIONS[ri].song); musPreloadJingles();
+  Object.assign(S,{region:ri,power:0,combo:0,best:0,right:0,wrong:0,hero:0,mon:LANE,seq:[],pos:0,states:[],last:null,busy:false,earned:0,sess:{},phase2:false,monId,playing:true,lives:0,pool:null,poolFn:null,clef:'g',timeBoost:1,tempHint:false,shield:false,petUsed:false,powerBoost:1,freezeUntil:0,ear:false,hp:100,rescued:0});
   $('hero').classList.remove('shielded');
   $('monBod').getAnimations().forEach(a=>a.cancel());
   renderMon(false); setScene(ri);
@@ -3785,8 +4111,16 @@ function startStage(id){
   const R=REGIONS[st.r];
   const monId = st.boss ? R.boss : R.mons[Math.floor(Math.random()*R.mons.length)];
   resetRound(st.r, monId);
-  $('lvChip').textContent=stageLabel(st)+(st.boss?' 魔王':'');
+  $('lvChip').textContent=stageLabel(st)+(st.boss?' 魔王':'')+(st.xname&&!st.boss?'・'+st.xname:'');
   S.lives=st.lives||0;
+  if(st.xp){
+    const P=xpPools(st.xp), clefs=Object.keys(P);
+    S.poolFn=()=>{ S.clef=clefs[Math.floor(Math.random()*clefs.length)]; return P[S.clef] };
+    S.poolFn();
+    renderHero(); setKeysFor(KEYS.filter(k=>clefs.some(c=>P[c].some(x=>NOTES[x].pc===k)))); place(); hud(); renderLives(); renderItems(); nextQ(); updateGodBtn();
+    if(st.n===1 && !save.prog[st.id]) setTimeout(()=>{ if(S.playing) say(`歡迎來到${ISLAND_NAME}！${st.xtip}`,'good') }, 300);
+    return;
+  }
   renderHero(); setKeys(); place(); hud(); renderLives(); renderItems(); nextQ(); updateGodBtn();
 }
 function startTeam(ri){
@@ -3800,7 +4134,7 @@ function startTeam(ri){
 function again(){ if(S.mode==='team') startTeam(S.region); else if(S.sub==='song') startSong(S.song.id); else if(S.sub==='raid') startRaid(); else if(S.sub==='violin') startViolin(S.vu, S.vl); else if(S.sub==='xtra') startXtra(S.vu, S.vl); else if(S.sub==='chal') startChal(S.chal, S.chalRi); else startStage(S.stage.id) }
 function nextLevel(){ if(S.sub==='violin'){ startViolin(S.vu, Math.min(3,S.vl+1)); return } if(S.sub==='xtra'){ startXtra(S.vu, Math.min(3,S.vl+1)); return } const nx=nextStageOf(S.stage); if(nx) startStage(nx.id) }
 function updateGodBtn(){ $('btnGodWin').hidden=!(save.god && S.playing && S.mode==='solo' && S.sub!=='chal') }
-function stopPlay(){ if(S.mode==='solo' && S.playing && S.stage) commit(); if(S.sub==='raid' && S.playing && S.raidPending>0){ Cloud.post({action:'raidHit', name:player.name||'訪客', dmg:S.raidPending, id:S.raidId}).catch(()=>{}); S.raidPending=0 } S.playing=false; stopTimer(); clearInterval(RAID.timer); if(musBus&&ac) musBus.gain.setTargetAtTime(S.music?.55:0, ac.currentTime, .2) }
+function stopPlay(){ if(S.mode==='solo' && S.playing && S.stage) commit(); if(S.sub==='raid' && S.playing && S.raidPending>0){ Cloud.post({action:'raidHit', name:player.name||'訪客', dmg:S.raidPending, id:S.raidId}).catch(()=>{}); S.raidPending=0 } S.playing=false; stopTimer(); clearInterval(RAID.timer); if(musBus&&ac) musBus.gain.setTargetAtTime(musLevel(), ac.currentTime, .2) }
 
 // ================= 畫面切換 =================
 const OVS=['ovLogin','ovHome','ovMap','ovPractice','ovLesson','ovTeam','ovWin','ovShop','ovDex','ovRank','ovPin','ovTeacher','ovSongs','ovDaily','ovEditor','ovCompose','ovViolin','ovXtra','ovChal'];
@@ -3868,16 +4202,18 @@ async function setConfig(key, value){
 
 // ---------- 冒險地圖 ----------
 function openMap(){
+  musPreloadIslands();
   if(advLocked()){ toastMsg('老師還沒開放冒險地圖，先去練習吧！'); return }
   stopPlay(); ctx(); bgmStart(); setSong('calm');
   const box=$('regions'); box.innerHTML='';
   const firstOpen = STAGES.find(st=>stageUnlocked(st) && !save.prog[st.id]);
-  REGIONS.forEach((R,ri)=>{
+  REGIONS.map((R,ri)=>[R,ri]).sort((a,b)=>(a[0].master?1:0)-(b[0].master?1:0)).forEach(([R,ri])=>{
     const sts=STAGES.filter(s=>s.r===ri), open=stageUnlocked(sts[0]);
-    const d=document.createElement('div'); d.className='region'+(open?'':' locked')+(R.master?' master':'');
+    const d=document.createElement('div'); d.className='region'+(open?'':' locked')+(R.master?' master':'')+(R.island?' island':'');
     d.style.setProperty('--r1',R.c1); d.style.setProperty('--r2',R.c2);
     const got=save.cleared.includes(R.id), sk=SKINS.find(s=>s.id===R.reward.skin), W=R.reward.wpn&&WEAPONS.find(w=>w.id===R.reward.wpn);
-    d.innerHTML=`<div class="rh2"><h3>${R.master?'★ ':ri+1+'. '}${R.name}</h3><span class="rd">${R.desc}</span>${R.master?'<span class="rule">只有 3 顆愛心・不能開提示線</span>':''}${open?'':`<span class="lockmsg">${R.master?'打敗魔王城堡的大魔王才能挑戰':'打敗上一區的魔王才能進入'}</span>`}</div>
+    const num = R.master ? '★ ' : regionNum(ri)+'. ';
+    d.innerHTML=`<div class="rh2"><h3>${num}${R.name}${R.island?'<span class="newtag">新島嶼</span>':''}</h3><span class="rd">${R.desc}</span>${R.master?'<span class="rule">血量很少・不能開提示線</span>':''}${R.island?`<span class="clefs">${clefIcon('g',26)}${clefIcon('f',15)}</span>`:''}${open?'':`<span class="lockmsg">${R.master||R.island?'打敗魔王城堡的大魔王才能來':'打敗上一區的魔王才能進入'}</span>`}</div>
       <div class="path"></div>
       <div class="rewardrow"><span class="rpv">${heroSVG(heroFor(sk,W?W.id:'auto'))}</span><span>通關獎勵：${sk.name}${W?`＋${W.name}`:''}${R.master?'＋徽章「音符達人」':''}</span>${got?'<span class="got">已獲得</span>':''}</div>`;
     const path=d.querySelector('.path'); if(sts.length>5){ path.style.gridTemplateColumns='repeat(4,minmax(0,1fr))'; path.style.rowGap='14px' }
@@ -3885,8 +4221,8 @@ function openMap(){
       const b=document.createElement('button'), stars=save.prog[st.id]||0, ok=stageUnlocked(st);
       b.className='node'+(st.boss?' boss':'')+(stars?' done':'')+(st===firstOpen?' cur':'');
       b.disabled=!ok;
-      b.setAttribute('aria-label',`${stageLabel(st)}${st.boss?' 魔王關':''}${stars?`，${stars} 顆星`:''}`);
-      b.innerHTML = st.boss ? `<span class="bn">魔王</span><span class="ns">${'★'.repeat(stars)}</span>` : `${st.n}<span class="ns">${stars?'★'.repeat(stars):(st.lives?'♥'.repeat(st.lives):st.seq.some(n=>n>1)?'多音':'')}</span>`;
+      b.setAttribute('aria-label',`${stageLabel(st)}${st.boss?' 魔王關':''}${st.xname?'，'+st.xname:''}${stars?`，${stars} 顆星`:''}`); if(st.xname) b.title=st.xname+'：'+st.xtip;
+      b.innerHTML = st.boss ? `<span class="bn">魔王</span><span class="ns">${'★'.repeat(stars)}</span>` : `${st.n}<span class="ns">${stars?'★'.repeat(stars):(st.lives?'♥'.repeat(st.lives):st.xp?(st.xp.g&&st.xp.f?'混合':st.xp.f?'低音':'高音'):st.seq.some(n=>n>1)?'多音':'')}</span>`;
       if(ok) b.addEventListener('click',()=>startStage(st.id));
       path.appendChild(b);
     });
@@ -3901,6 +4237,7 @@ function teamSetup(){
   $('teamA').value=T.teamA; $('teamB').value=T.teamB;
   const box=$('teamLevels'); box.innerHTML='';
   REGIONS.forEach((R,ri)=>{
+    if(R.island) return;
     const b=document.createElement('button'); b.className='lv';
     b.innerHTML=`<span class="t">${ri+1}・${R.name}</span><span class="dots">${R.pool.map(k=>`<span style="background:var(--c-${k})">${NOTES[k].high?'高':NOTES[k].letter}</span>`).join('')}</span>`;
     b.addEventListener('click',()=>{ T.teamA=$('teamA').value.trim()||'紅隊'; T.teamB=$('teamB').value.trim()||'藍隊'; saveT(); startTeam(ri) });
@@ -4182,7 +4519,7 @@ function buildShop(){
       const act=b.dataset.act;
       const equip=()=>{ if(tab==='fx'){ save.fx=it.id; sFx(it.snd) } else if(tab==='wpn'){ save.wpn=it.id; sStep() } else { save.skin=it.id; sStep() } renderHero() };
       if(act==='ask'){ pendingBuy=it.id; buildShop() }
-      else if(act==='buy'){ if(save.coins>=it.price){ save.coins-=it.price; owned.push(it.id); equip(); sCoin(); sFan(); broadcast(`取得新${KIND_NAME[tab]}「${it.name}」`); checkCollect(); hud(); commit() } pendingBuy=null; buildShop() }
+      else if(act==='buy'){ if(save.coins>=it.price){ save.coins-=it.price; owned.push(it.id); equip(); sCoin(); jingleOr('new_skin', sFan); broadcast(`取得新${KIND_NAME[tab]}「${it.name}」`); checkCollect(); hud(); commit() } pendingBuy=null; buildShop() }
       else if(act==='wear'){ ctx(); equip(); commit(); pendingBuy=null; buildShop() }
     });
     box.appendChild(d);
@@ -4254,6 +4591,8 @@ function pel(tag,at){ return el(tag,at,$('pstaff')) }
 const MX = x => 124 + (x-100)*0.913;   // 練習五線譜：音符從譜號右邊開始排
 function drawP(opt={}){
   const s=$('pstaff'); s.innerHTML='';
+  const tall=(opt.notes||[]).some(n=>n.s<-3||n.s>9);   // 版本 33：有下加二線、上加線的音時，畫面拉高才放得下
+  s.setAttribute('viewBox', tall?'0 14 360 326':'0 30 360 272');
   (opt.bands||[]).forEach(b=>pel('rect',{x:70,y:py(b.s)-(b.s%2===0?7:PG/2-4),width:282,height:b.s%2===0?14:PG-8,rx:7,fill:b.c,opacity:b.o||.45}));
   for(let i=0;i<5;i++) pel('line',{x1:20,x2:352,y1:py(i*2),y2:py(i*2),stroke:'#2b3550','stroke-width':2.6});
   pel('line',{x1:20,x2:20,y1:py(8),y2:py(0),stroke:'#2b3550','stroke-width':2.6});
@@ -4262,7 +4601,8 @@ function drawP(opt={}){
   (opt.tags||[]).forEach(t=>{ const w=t.text.length*15+14; pel('rect',{x:t.x-w/2,y:py(t.s)-12,width:w,height:24,rx:12,fill:'#fff',stroke:t.c,'stroke-width':2.5}); pel('text',{x:t.x,y:py(t.s)+6,'text-anchor':'middle','font-size':15,'font-weight':900,'font-family':FONT,fill:t.c}).textContent=t.text });
   (opt.notes||[]).forEach(n=>{
     const y=py(n.s), c=n.c||'#2b3550', nx=MX(n.x);
-    if(n.s<=-2) pel('line',{x1:nx-24,x2:nx+24,y1:py(-2),y2:py(-2),stroke:n.ghost?c:'#2b3550','stroke-width':2.6,'stroke-dasharray':n.ghost?'5 4':'none'});
+    for(let l=-2; l>=n.s; l-=2) pel('line',{x1:nx-24,x2:nx+24,y1:py(l),y2:py(l),stroke:n.ghost?c:'#2b3550','stroke-width':2.6,'stroke-dasharray':n.ghost?'5 4':'none'});
+    for(let l=10; l<=n.s; l+=2) pel('line',{x1:nx-24,x2:nx+24,y1:py(l),y2:py(l),stroke:n.ghost?c:'#2b3550','stroke-width':2.6,'stroke-dasharray':n.ghost?'5 4':'none'});
     if(n.ghost){ pel('ellipse',{cx:nx,cy:y,rx:14,ry:10,transform:`rotate(-22 ${nx} ${y})`,fill:'none',stroke:c,'stroke-width':3,'stroke-dasharray':'4 3'}) }
     else{
       if(n.s<4) pel('line',{x1:nx+13,x2:nx+13,y1:y-1,y2:y-PG*3.4,stroke:c,'stroke-width':3.2});
@@ -4271,7 +4611,7 @@ function drawP(opt={}){
     }
     if(n.label){ const w=n.label.length*17+16; pel('rect',{x:nx+24,y:y-14,width:w,height:28,rx:14,fill:n.lc||c,stroke:'#2b3550','stroke-width':2}); pel('text',{x:nx+24+w/2,y:y+7,'text-anchor':'middle','font-size':17,'font-weight':900,'font-family':FONT,fill:'#fff'}).textContent=n.label }
   });
-  (opt.picks||[]).forEach((p,i)=>{ const z=pel('rect',{x:MX(p.x)-36,y:30,width:72,height:272,fill:'transparent',class:'zone'}); z.addEventListener('pointerdown',e=>{ e.preventDefault(); lessonPick(i) }) });
+  (opt.picks||[]).forEach((p,i)=>{ const z=pel('rect',{x:MX(p.x)-36,y:tall?14:30,width:72,height:tall?326:272,fill:'transparent',class:'zone'}); z.addEventListener('pointerdown',e=>{ e.preventDefault(); lessonPick(i) }) });
   if(opt.zones){
     opt.zones.forEach(st=>{ const z=pel('rect',{x:60,y:py(st)-PG/4,width:300,height:PG/2,fill:'transparent',class:'zone'}); z.addEventListener('pointerdown',e=>{ e.preventDefault(); lessonTap(st) }) });
   }
@@ -4424,7 +4764,7 @@ function lessonDone(){
   drawP({tags:[{s:4,x:186,text:'完成！',c:'#2f9e5b'}]});
   setPrompt(first?`完成了！獲得 ${RW.lesson} 金幣`:'完成了！', first?`完成了！獲得${RW.lesson}個金幣`:'完成了！');
   sFan(); feed('');
-  const seq=[...LESSONS, ...NOTE_LESSONS], i=seq.findIndex(l=>l.id===L.id), nx=i>=0?seq[i+1]:null, again=L.id==='weak'||L.id.startsWith('c-')||/^e\d/.test(L.id);
+  const seq=[...LESSONS, ...NOTE_LESSONS, ...XLESSONS], i=seq.findIndex(l=>l.id===L.id), nx=i>=0?seq[i+1]:null, again=L.id==='weak'||L.id.startsWith('c-')||/^e\d/.test(L.id);
   $('lAns').classList.remove('many');
   ansButtons([...(nx?[{text:`下一課：${nx.title}`,on:()=>startLesson(nx.id)}]:again?[{text:'再練一次',on:()=>startLesson(L.id)}]:[{text:'去冒險！',on:openMap}]),{text:'練習選單',cls:'alt',on:openPractice}]);
 }
@@ -4435,7 +4775,7 @@ function openPin(from){ teacherFrom=from; show('ovPin'); $('pinInput').value='';
 function closeTeacher(){ closeAll(); if(teacherFrom==='game' && S.playing) resumeIfPlaying(); else if(teacherFrom==='login') loginScreen(); else home() }
 function openTeacher(){
   show('ovTeacher');
-  $('raidRegion').innerHTML=REGIONS.map((R,i)=>`<option value="${i}">${i+1}. ${R.name}</option>`).join('');
+  $('raidRegion').innerHTML=REGIONS.map((R,i)=>R.island?'':`<option value="${i}">${i+1}. ${R.name}</option>`).join('');
   showRaidStatus(); fetchRaid().then(showRaidStatus);
   $('tMul').value=String(T.timeMul); $('tUnlock').checked=!!T.unlockAll; $('tShopLock').checked=!!(CONFIG.lockShop||T.shopLock); $('tLockAdv').checked=!!(CONFIG.lockAdventure||T.lockAdventure); $('tRecess').checked=cfgOn('recess');
   $('tBigKeys').checked=cfgOn('bigKeys'); $('tEarQ').checked=cfgOn('earQ');
@@ -4564,7 +4904,7 @@ async function songWin(){
   sg.parts.forEach(p=>{ const dur=p.reduce((a,n)=>a+n[1],0)*beat; setTimeout(()=>drawStaff(p.map(n=>n[0]), p.map(n=>labelState(n[0])), -1), at*1000); at+=dur });
   playMelody(sg.notes, beat);
   await wait(at*1000+500);
-  if(musBus) musBus.gain.setTargetAtTime(S.music?.55:0, ac.currentTime, .3);
+  if(musBus) musBus.gain.setTargetAtTime(musLevel(), ac.currentTime, .3);
   save.songs[sg.id]=Math.max(save.songs[sg.id]||0, stars);
   addCoins(first?RW.songFirst:stars*RW.songStar);
   if(first) broadcast(`完成歌曲關卡「${sg.name}」！`);
@@ -4781,6 +5121,8 @@ on('btnSay',()=>speak(L.sayText));
 on('tabSkin',()=>setTab('skin')); on('tabWpn',()=>setTab('wpn')); on('tabFx',()=>setTab('fx'));
 on('tabMon',()=>setDexTab('mon')); on('tabBadge',()=>setDexTab('badge'));
 on('who',loginScreen); on('btnSwitch',loginScreen);
+$('btnStyle').textContent = S3D ? '畫面：立體（點一下換像素）' : '畫面：像素（點一下換立體）';
+on('btnStyle',()=>{ prefs.style = S3D ? 'px' : '3d'; savePrefs(); location.reload() });
 $('loginForm').addEventListener('submit',e=>{ e.preventDefault(); login($('nameInput').value) });
 on('btnGuest',guest); on('btnClaim',claimGuest);
 on('btnGodWin',async()=>{ $('more').hidden=true; if(!save.god||!S.playing||S.busy) return; S.busy=true; stopTimer(); S.power=goal(); await heroAttack(true); await win() });
@@ -4793,8 +5135,21 @@ $('btnMore').addEventListener('click',e=>{ e.stopPropagation(); const h=!$('more
 document.addEventListener('click',e=>{ if(!$('more').hidden && !e.target.closest('.menuwrap')){ $('more').hidden=true; $('btnMore').setAttribute('aria-expanded','false') } });
 on('btnHint',()=>{ if(noHintNow()){ toastMsg('達人之島不能開提示線'); return } prefs.hint=!prefs.hint; savePrefs(); $('btnHint').setAttribute('aria-pressed',prefs.hint); $('btnHint').classList.toggle('on',prefs.hint); drawStaff(S.seq, S.states, S.seq.length>1&&!S.busy?S.pos:-1) });
 on('btnTimer',()=>{ S.timerOn=!S.timerOn; $('btnTimer').setAttribute('aria-pressed',S.timerOn); if(!S.busy&&S.playing) startTimer(); else $('timer').classList.toggle('off',!S.timerOn) });
-on('btnSound',()=>{ S.sfx=!S.sfx; $('btnSound').setAttribute('aria-pressed',S.sfx) });
-on('btnMusic',()=>{ S.music=!S.music; $('btnMusic').setAttribute('aria-pressed',S.music); ctx(); bgmStart(); if(musBus) musBus.gain.setTargetAtTime(S.music?.55:0, ac.currentTime, .05) });
+const MVOLS=[[1,'大'],[.6,'中'],[.3,'小']];
+function syncSnd(){
+  const m=MVOLS.find(x=>x[0]===(prefs.mvol||1))||MVOLS[0];
+  $('btnMVol').textContent='音樂音量：'+m[1]; $('hMVol').textContent='音量：'+m[1];
+  $('hMus').textContent='音樂：'+(S.music?'開':'關'); $('hSnd').textContent='音效：'+(S.sfx?'開':'關');
+  $('btnMusic').setAttribute('aria-pressed',S.music); $('btnSound').setAttribute('aria-pressed',S.sfx);
+  [$('hMus'),$('hSnd')].forEach(x=>x.classList.toggle('off', (x.id==='hMus'?!S.music:!S.sfx)));
+}
+function toggleMus(){ S.music=!S.music; syncSnd(); ctx(); bgmStart(); if(musBus) musBus.gain.setTargetAtTime(musLevel(), ac.currentTime, .05) }
+function toggleSnd(){ S.sfx=!S.sfx; syncSnd() }
+function cycleMVol(){ const i=MVOLS.findIndex(x=>x[0]===(prefs.mvol||1)); prefs.mvol=MVOLS[(i+1)%3][0]; savePrefs(); syncSnd(); ctx(); if(musBus&&ac){ musBus.gain.setTargetAtTime(musLevel(), ac.currentTime, .1) } }
+syncSnd();
+on('btnMVol',cycleMVol); on('hMVol',cycleMVol);
+on('btnSound',toggleSnd); on('hSnd',toggleSnd);
+on('btnMusic',toggleMus); on('hMus',toggleMus);
 on('btnFull',()=>{
   const d=document;
   if(d.fullscreenElement||d.webkitFullscreenElement){ (d.exitFullscreen||d.webkitExitFullscreen).call(d) }
@@ -4816,12 +5171,12 @@ WEAPONS.filter(w=>!w.reward && w.id!=='auto').forEach(w=>tdef({key:`wpn.${w.id}.
 WFX.filter(x=>x.price>0).forEach(x=>tdef({key:`fx.${x.id}.price`, tab:'shop', group:'擊打特效', name:`${WFX_FAM[x.fam][0]}・${x.name}`, field:'價格', kind:'price', obj:x, prop:'price'}));
 ITEMS.forEach(it=>tdef({key:`item.${it.id}.price`, tab:'shop', group:'道具', name:it.name, field:'價格', kind:'price', obj:it, prop:'price'}));
 STAGES.forEach(st=>{
-  const g=REGIONS[st.r].name, nm=`${st.r+1}-${st.n}${st.boss?' 魔王':''}`;
+  const g=REGIONS[st.r].name, nm=`${regionNum(st.r)}-${st.n}${st.boss?' 魔王':''}`;
   tdef({key:`stage.${st.id}.time`, tab:'stage', group:g, name:nm, field:'每音秒數', kind:'num', min:.8, max:12, obj:st, prop:'time'});
   tdef({key:`stage.${st.id}.seq`,  tab:'stage', group:g, name:nm, field:'題目音數', kind:'seq', obj:st, prop:'seq'});
   if(st.boss) tdef({key:`stage.${st.id}.seq2`, tab:'stage', group:g, name:nm, field:'魔王狂暴後音數', kind:'seq', obj:st, prop:'seq2'});
   tdef({key:`stage.${st.id}.goal`, tab:'stage', group:g, name:nm, field:'過關格數', kind:'int', min:2, max:80, obj:st, prop:'goal'});
-  if(st.lives) tdef({key:`stage.${st.id}.lives`, tab:'stage', group:g, name:nm, field:'愛心', kind:'int', min:1, max:9, obj:st, prop:'lives'});
+  if(st.lives) tdef({key:`stage.${st.id}.lives`, tab:'stage', group:g, name:nm, field:'可答錯次數', kind:'int', min:1, max:9, obj:st, prop:'lives'});
 });
 const RW = {note:10, crit:5, star:20, boss:50, songFirst:100, songStar:15, lesson:20, daily:50, dailyAll:50, raidBase:50, raidPer:2};
 [['note','每答對一個音'],['crit','會心一擊／連擊加碼'],['star','過關每顆星'],['boss','打倒魔王加碼'],['songFirst','歌曲關卡第一次完成'],['songStar','歌曲重玩每顆星'],
@@ -4924,12 +5279,12 @@ function edRender(){
       <div class="r"><button class="sbtn alt" data-bulk="1.2">這一區變簡單（時間 +20%）</button><button class="sbtn alt" data-bulk="0.8">這一區變難（時間 −20%）</button></div>
       <div class="hint">每音秒數：一個音給幾秒（多個音會自動加時間）。題目音數：一次出幾個音，寫 3,4 代表隨機出 3 或 4 個。過關格數：答對多少下能量條才會滿。</div>`;
     const sts=STAGES.filter(s=>s.r===edRegion), hasLives=sts.some(s=>s.lives), hasSeq2=sts.some(s=>s.boss);
-    h+=`<div class="tbl"><table><thead><tr><th>關卡</th><th>每音秒數</th><th>題目音數</th>${hasSeq2?'<th>魔王狂暴後</th>':''}<th>過關格數</th>${hasLives?'<th>愛心</th>':''}</tr></thead><tbody>`;
+    h+=`<div class="tbl"><table><thead><tr><th>關卡</th><th>每音秒數</th><th>題目音數</th>${hasSeq2?'<th>魔王狂暴後</th>':''}<th>過關格數</th>${hasLives?'<th>可答錯次數</th>':''}</tr></thead><tbody>`;
     sts.forEach(st=>{
       const f=fld=>TUNE_DEFS.find(d=>d.key===`stage.${st.id}.${fld}`);
       const cell=(fld,attrs)=>{ const d=f(fld); if(!d) return '<td>—</td>'; const v=edVal(d), shown=d.kind==='seq'?seqText(v):v, df=d.kind==='seq'?seqText(d.def):d.def;
         return `<td class="${edChanged(d)?'chg':''}"><input ${attrs} data-k="${d.key}" value="${shown}" aria-label="${escapeHTML(REGIONS[st.r].name)} ${st.n} ${d.field}"><small>預設 ${df}</small></td>` };
-      h+=`<tr><td><b>${st.r+1}-${st.n}</b>${st.boss?' <small>魔王</small>':''}</td>${cell('time','type="number" step="0.1" min="0.8" max="12" inputmode="decimal"')}${cell('seq','type="text" inputmode="numeric" maxlength="9" class="seqin"')}${hasSeq2?(st.boss?cell('seq2','type="text" inputmode="numeric" maxlength="9" class="seqin"'):'<td></td>'):''}${cell('goal','type="number" min="2" max="80" inputmode="numeric"')}${hasLives?cell('lives','type="number" min="1" max="9" inputmode="numeric"'):''}</tr>`;
+      h+=`<tr><td><b>${regionNum(st.r)}-${st.n}</b>${st.boss?' <small>魔王</small>':''}</td>${cell('time','type="number" step="0.1" min="0.8" max="12" inputmode="decimal"')}${cell('seq','type="text" inputmode="numeric" maxlength="9" class="seqin"')}${hasSeq2?(st.boss?cell('seq2','type="text" inputmode="numeric" maxlength="9" class="seqin"'):'<td></td>'):''}${cell('goal','type="number" min="2" max="80" inputmode="numeric"')}${hasLives?cell('lives','type="number" min="1" max="9" inputmode="numeric"'):''}</tr>`;
     });
     h+='</tbody></table></div></section>';
   }
@@ -5061,7 +5416,7 @@ const landmarkOf = k => { const s=NOTES[k].step; let b='do'; LANDMARK.forEach(m=
 const isLineNote = k => NOTES[k].step%2===0;
 const NOTE_LESSONS = KEYS.map((k,i)=>({id:'n'+(i+1), k, title:`認識 ${zyName(k)}`, desc:`住在${NOTE_POS[k]}`}));
 const PAIRS = [['do','re'],['re','mi'],['mi','fa'],['fa','sol'],['sol','la'],['la','si'],['si','hdo'],['mi','sol'],['sol','si'],['fa','la'],['la','hdo']];
-const isNewLesson = id => /^(n\d|e\d|c-|weak$)/.test(id||'');
+const isNewLesson = id => /^(n\d|e\d|x\d|c-|weak$)/.test(id||'');
 function lessonMeta(id){
   if(id==='weak') return {id, title:'我的弱點特訓'};
   if(id.startsWith('c-')){ const p=id.slice(2).split('-'); return {id, pair:p, title:`比一比：${zyName(p[0])} 和 ${zyName(p[1])}`} }
@@ -5097,6 +5452,8 @@ function practiceMenu(){
   LESSONS.forEach((l,i)=>box.appendChild(card(l.id, i+1, l.title, l.desc)));
   sec('一個音一個音學','每一課認識一個新的音，再跟學過的音混在一起考');
   NOTE_LESSONS.forEach(l=>box.appendChild(card(l.id, NOTES[l.k].zy, l.title, l.desc, `background:var(--c-${l.k});font-family:var(--f-display);font-size:${NOTES[l.k].zy.length>2?'.78rem':'.95rem'}`)));
+  sec('小提琴音域・下加線與上加線','為「弦音島」準備：下加二線到上加一線');
+  XLESSONS.forEach(l=>box.appendChild(card(l.id, l.no, l.title, l.desc, 'background:#6b4fb0;font-family:var(--f-display)')));
   sec('聽音挑戰','先聽ㄉㄡ，再聽題目的音，找出是哪一個');
   EAR_LESSONS.forEach((l,i)=>box.appendChild(card(l.id, '聽', l.title, l.desc, `background:var(--c-${['la','sol','do'][i]})`)));
   sec('長得很像的音比一比','最容易搞混的兩個音，一起分辨清楚');
@@ -5113,6 +5470,7 @@ function practiceMenu(){
 // ---------- 新的練習課 ----------
 function startLesson2(id){
   if(/^e\d/.test(id)) return startEar(id);
+  if(isXLesson(id)) return startX(id);
   const run=++lessonRun, m=lessonMeta(id);
   Object.assign(L,{id, q:0, total:id==='weak'?10:id.startsWith('c-')?8:6, busy:true, last:null, data:null, retry:null, pool:null});
   $('lTitle').textContent=m.title; show('ovLesson'); feed(''); lessonDots(); $('lAns').innerHTML=''; $('lAns').classList.remove('many');
@@ -5159,6 +5517,7 @@ function pairExplain(t,o){
 }
 function lessonQ2(){
   if(/^e\d/.test(L.id)) return earQ();
+  if(isXLesson(L.id)) return xQ();
   if($('ovLesson').hidden) return;
   L.busy=false; feed(''); lessonDots();
   if(L.q>=L.total){ lessonDone(); return }
@@ -5200,6 +5559,7 @@ function drawFind(mark){
 function lessonPick(i){ if(L.busy) return; pickAnswer(L.data.items[i].k, i) }
 function pickAnswer(k, idx){
   if(L.busy) return;
+  if(L.data && /^x/.test(L.data.type||'')) return pickX(k, idx);
   const t=L.data.t, ok=k===t;
   recordPractice(t, !ok, k);
   if(ok){
@@ -5262,7 +5622,7 @@ const MON_LINES = {
   lose:['你…你真的看得懂五線譜…','我下次還會再來的！','好啦好啦，你贏了！','好厲害的小勇者…'],
   win:['嘿嘿，下次再來挑戰吧！','多練習幾次就能打贏我喔！'],
 };
-const MON_SOUND = {meadow:'噗嚕～',forest:'沙沙～',sea:'咕嚕～',snow:'呼呼～',castle:'哼哼～',master:'嗡～'};
+const MON_SOUND = {meadow:'噗嚕～',forest:'沙沙～',sea:'咕嚕～',snow:'呼呼～',castle:'哼哼～',master:'嗡～',clef:'叮咚～'};
 let monSayT=0;
 function monSay(kind, chance=1){
   if(Math.random()>chance) return;
@@ -5514,7 +5874,7 @@ const cfgOn = k => !!(CONFIG[k] || (!Cloud.ready() && T[k]));
 function fitKeys(list){
   if(S.sub==='violin' && S.mode==='solo'){ vShowBoard(true); return }
   vShowBoard(false);
-  if(S.sub==='xtra' && S.mode==='solo'){ xFitKeys(list); return }
+  if(pitchMode()){ xFitKeys(list); return }
   $('keys').classList.remove('vmode','v2'); $('key-hdo').hidden=false;
   const big=cfgOn('bigKeys') && !(S.mode==='solo' && S.stage && S.stage.noHint && S.sub==='stage');
   const ok=new Set(list);
@@ -5557,11 +5917,97 @@ function pitchTeachText(cur,k){
   const n=NOTES[cur], clef = S.clef==='f' ? '低音譜' : '';
   if(S.sub==='violin'){
     const where=(S.vshow||[]).filter(p=>p.k===cur).map(p=>`${p.s}弦${p.t}`).join('或');
-    return `${k?`你點了 ${NOTES[k].solf}。`:'時間到！'}${vPos(n.step)}是 ${n.solf}（${n.zy}），在${where}`;
+    return `${k?`你點了 ${NOTES[k].zy}。`:'時間到！'}${vPos(n.step)}是 ${n.zy}，在${where}`;
   }
   return `${k?`你按了${zyName(k)}。`:'時間到！'}${clef}${vPos(n.step)}是 ${n.zy}`;
 }
 const naturals = (a,b) => { const r=[]; for(let m=a;m<=b;m++) if(!PC_NAMES[m%12].includes('#')) r.push(m); return r };
+
+// ---------- 版本 33：小提琴音域練習（下加線・上加線・整段 G3～B5），為弦音島準備 ----------
+const XLESSONS = [
+  {id:'x1', no:'下', title:'下加線：ㄙㄛ ㄌㄚ ㄒㄧ', desc:'下加一線、下加二線，還有小提琴 G 弦的空弦', ms:[55,57,59,60,62], intro:[60,59,57,55]},
+  {id:'x2', no:'上', title:'上加線：ㄌㄚ 和 ㄒㄧ',  desc:'上加一線，和它上面的音',                   ms:[76,77,79,81,83], intro:[77,79,81,83]},
+  {id:'x3', no:'全', title:'整段音域',              desc:'小提琴第一把位的全部音，從下加線考到上加線', ms:naturals(55,83)},
+];
+const isXLesson = id => /^x\d$/.test(id||'');
+const xLesson = id => XLESSONS.find(l=>l.id===id);
+const xKeys = l => l.ms.map(m=>pitchNote(m,'g'));
+const xPos = k => vPos(NOTES[k].step);
+const xOrder = k => KEYS.indexOf(NOTES[k].color);
+function xNameOpts(ks){ const m=new Map(); ks.forEach(k=>{ if(!m.has(NOTES[k].pc)) m.set(NOTES[k].pc,k) }); return [...m.values()].sort((a,b)=>xOrder(a)-xOrder(b)) }
+async function startX(id){
+  const run=++lessonRun, l=xLesson(id);
+  Object.assign(L,{id, q:0, total:6, busy:true, last:null, data:null, retry:null, pool:null});
+  $('lTitle').textContent=l.title; show('ovLesson'); feed(''); lessonDots(); $('lAns').innerHTML=''; $('lAns').classList.remove('many');
+  if(l.intro){
+    setPrompt(id==='x1'?'往下走：下加線':'往上走：上加線', id==='x1'?'從下加一線的ㄉㄡ，一格一格往下走':'從第五線的ㄈㄚ，一格一格往上走');
+    await wait(2200); if(run!==lessonRun || $('ovLesson').hidden) return;
+    const notes=[];
+    for(let i=0;i<l.intro.length;i++){
+      const k=pitchNote(l.intro[i],'g'), last=i===l.intro.length-1;
+      notes.push({s:NOTES[k].step, x:100+i*50, c:colorOf(k), label:''});
+      notes[i].label=NOTES[k].zy; if(i>0) notes[i-1].label='';   // 只有最新的音有標籤，才不會擠在一起
+      drawP({bands:[{s:NOTES[k].step,c:colorOf(k),o:.25}], notes:notes.slice()});
+      feed(`${NOTES[k].zy} 住在${xPos(k)}`); speak(`${NOTES[k].say}住在${xPos(k)}`); sfx(()=>osc(NOTES[k].f,.5,'triangle',.22));
+      await wait(last?2600:2300); if(run!==lessonRun || $('ovLesson').hidden) return;
+    }
+  }else{
+    const opens=[55,62,69,76].map(m=>pitchNote(m,'g'));
+    drawP({notes:opens.map((k,i)=>({s:NOTES[k].step, x:100+i*52, c:colorOf(k), label:['G','D','A','E'][i]+'弦'}))});
+    setPrompt('小提琴的四條空弦', 'G弦空弦是ㄙㄛ，D弦空弦是ㄖㄨㄟ，A弦空弦是ㄌㄚ，E弦空弦是ㄇㄧ');
+    feed('空弦：ㄙㄛ・ㄖㄨㄟ・ㄌㄚ・ㄇㄧ');
+    opens.forEach((k,i)=>setTimeout(()=>{ if(run===lessonRun) sfx(()=>osc(NOTES[k].f,.5,'triangle',.22)) }, 800+i*700));
+    await wait(5200); if(run!==lessonRun || $('ovLesson').hidden) return;
+  }
+  lessonQ2();
+}
+function xQ(){
+  const l=xLesson(L.id), ks=xKeys(l);
+  L.busy=false; feed(''); lessonDots();
+  if(L.q>=L.total){ lessonDone(); return }
+  const t=rnd(ks,L.last);
+  if(L.q%2) askFindX(t,ks); else askNameX(t,ks);
+}
+function askNameX(t, ks){
+  L.last=t; L.data={type:'xname', t}; L.retry=()=>askNameX(t,ks); L.busy=false; feed('');
+  drawP({notes:[{s:NOTES[t].step,x:200}]});
+  setPrompt('這個音是誰？');
+  const opts=xNameOpts(ks);
+  $('lAns').classList.toggle('many', opts.length>4);
+  ansButtons(opts.map(k=>({text:NOTES[k].zy, cls:'zbtn', bg:`var(--c-${NOTES[k].color})`, on:()=>pickAnswer(k)})));
+}
+function askFindX(t, ks){
+  L.last=t;
+  let others=ks.filter(k=>NOTES[k].pc!==NOTES[t].pc); if(others.length<2) others=xKeys(xLesson('x3')).filter(k=>NOTES[k].pc!==NOTES[t].pc);
+  const pick=[t]; while(pick.length<3){ const k=rnd(others); if(!pick.some(q=>NOTES[q].pc===NOTES[k].pc)) pick.push(k) }
+  pick.sort(()=>Math.random()-.5);
+  const xs=[110,200,290];
+  L.data={type:'xfind', t, items:pick.map((k,i)=>({k, x:xs[i]}))};
+  L.retry=()=>{ L.busy=false; feed(''); drawFind(); setPrompt(`點一下 ${NOTES[t].zy}`, `點一下${NOTES[t].say}`) };
+  $('lAns').innerHTML=''; $('lAns').classList.remove('many');
+  L.retry();
+}
+function pickX(k, idx){
+  if(L.busy) return;
+  const t=L.data.t, find=L.data.type==='xfind', ok=find ? k===t : NOTES[k].pc===NOTES[t].pc;
+  if(ok){
+    if(find) drawFind(L.data.items.map(it=>it.k===t?{c:colorOf(t),label:NOTES[t].zy}:{c:'#c4c9d4',label:''}));
+    else drawP({bands:[{s:NOTES[t].step,c:colorOf(t),o:.25}], notes:[{s:NOTES[t].step,x:200,c:colorOf(t),label:NOTES[t].zy}]});
+    lessonGood(`答對了！是 ${NOTES[t].zy}（${xPos(t)}）`, NOTES[t].f, `答對了！是${NOTES[t].say}`);
+  }else teachWrongX(t, k, idx, find);
+}
+async function teachWrongX(t, picked, idx, find){
+  L.busy=true; const run=lessonRun;
+  sfx(()=>{ osc(220,.25,'triangle',.12); osc(NOTES[picked].f,.35,'triangle',.18,.3) });
+  if(find) drawFind(L.data.items.map((it,i)=>i===idx?{c:'#8a93a6',label:NOTES[it.k].zy}:{c:'#2b3550',label:''}));
+  const first = find ? `你點的是 ${NOTES[picked].zy}` : `這個音不是 ${NOTES[picked].zy}`;
+  feed(first,'bad'); speak(find?`你點的是${NOTES[picked].say}`:`這個音不是${NOTES[picked].say}`);
+  await wait(1700); if(run!==lessonRun) return;
+  drawP({bands:[{s:NOTES[t].step,c:colorOf(t),o:.28}], notes:[{s:NOTES[t].step,x:200,c:colorOf(t),label:NOTES[t].zy}]});
+  feed(`${NOTES[t].zy} 住在${xPos(t)}`); speak(`${NOTES[t].say}住在${xPos(t)}`);
+  await wait(2600); if(run!==lessonRun) return;
+  feed('再試一次'); if(L.retry) L.retry();
+}
 
 // ---------- 小提琴：點指板作答 ----------
 const VUNITS = [
@@ -5587,7 +6033,7 @@ function vBuildBoard(){
   VPOS.forEach(p=>{
     if(!shown.has(p.s+p.i)) return;
     const n=NOTES[p.k], c=SO.indexOf(p.s);
-    h+=`<span class="fbcell" style="grid-row:${p.i+2};grid-column:${c+2}"><button class="fbdot${p.nat?'':' sh'}" style="--sc:${VCOL[p.s]}" data-k="${p.k}" aria-label="${p.s}弦${p.t}"><span class="nm">${n.solf}</span></button></span>`;
+    h+=`<span class="fbcell" style="grid-row:${p.i+2};grid-column:${c+2}"><button class="fbdot${p.nat?'':' sh'}" style="--sc:${VCOL[p.s]}" data-k="${p.k}" aria-label="${p.s}弦${p.t}"><span class="nm">${n.zy}</span></button></span>`;
   });
   box.innerHTML=h;
   box.classList.toggle('fbnames', L.names);
@@ -5671,7 +6117,7 @@ function openUnits(kind){
     const d=document.createElement('div'); d.className='vunit u-'+U.id+' k-'+kind;
     const badge = kind==='violin' ? (U.id==='mix'?'G D A E':U.id) : ({hi:clefIcon('g',34),bass:clefIcon('f',20),grand:clefIcon('g',34)+clefIcon('f',20)})[U.id];
     d.innerHTML=`<div class="vuh"><span class="vstr">${badge}</span><div><b>${U.name}</b><small>${U.desc}</small></div></div>`+
-      `<div class="vdots">${D.dots(U).map(k=>`<span style="background:var(--c-${NOTES[k].color})">${kind==='violin'?NOTES[k].solf:NOTES[k].letter+NOTES[k].oct}</span>`).join('')}</div>`+
+      `<div class="vdots">${D.dots(U).map(k=>`<span style="background:var(--c-${NOTES[k].color})">${kind==='violin'?NOTES[k].zy:NOTES[k].letter+NOTES[k].oct}</span>`).join('')}</div>`+
       `<div class="vlv">${[1,2,3].map(l=>{ const L=D.lv(l), st=bucket[U.id+'-'+l]||0; return `<button class="lv" data-u="${U.id}" data-l="${l}"><span class="t">${'★'.repeat(l)} ${L.name}</span><span class="n">${D.tip(U,l)}</span><span class="stars">${st?'★'.repeat(st)+'☆'.repeat(3-st):'還沒挑戰'}</span></button>` }).join('')}</div>`;
     box.appendChild(d);
   });

@@ -1,0 +1,149 @@
+{
+ "home_map": {
+  "kind": "loop",
+  "len": 21.3186,
+  "bars": 8,
+  "bar": 2.6648,
+  "bpm": 90.1
+ },
+ "meadow_a": {
+  "kind": "loop",
+  "len": 23.1238,
+  "bars": 12,
+  "bar": 1.927,
+  "bpm": 124.5
+ },
+ "meadow_b": {
+  "kind": "loop",
+  "len": 23.1788,
+  "bars": 12,
+  "bar": 1.9316,
+  "bpm": 124.3
+ },
+ "forest_a": {
+  "kind": "loop",
+  "len": 27.9824,
+  "bars": 12,
+  "bar": 2.3319,
+  "bpm": 102.9
+ },
+ "forest_b": {
+  "kind": "loop",
+  "len": 27.6989,
+  "bars": 12,
+  "bar": 2.3082,
+  "bpm": 104.0
+ },
+ "sea_a": {
+  "kind": "loop",
+  "len": 27.6876,
+  "bars": 12,
+  "bar": 2.3073,
+  "bpm": 104.0
+ },
+ "sea_b": {
+  "kind": "loop",
+  "len": 27.6972,
+  "bars": 12,
+  "bar": 2.3081,
+  "bpm": 104.0
+ },
+ "snow_a": {
+  "kind": "loop",
+  "len": 52.6531,
+  "bars": 24,
+  "bar": 2.1939,
+  "bpm": 109.4
+ },
+ "snow_b": {
+  "kind": "loop",
+  "len": 52.0306,
+  "bars": 24,
+  "bar": 2.1679,
+  "bpm": 110.7
+ },
+ "castle_a": {
+  "kind": "loop",
+  "len": 28.1416,
+  "bars": 16,
+  "bar": 1.7589,
+  "bpm": 136.5
+ },
+ "castle_b": {
+  "kind": "loop",
+  "len": 92.565,
+  "bars": 52,
+  "bar": 1.7801,
+  "bpm": 134.8
+ },
+ "master_a": {
+  "kind": "loop",
+  "len": 31.8436,
+  "bars": 20,
+  "bar": 1.5922,
+  "bpm": 150.7
+ },
+ "master_b": {
+  "kind": "loop",
+  "len": 57.5748,
+  "bars": 36,
+  "bar": 1.5993,
+  "bpm": 150.1
+ },
+ "clef_a": {
+  "kind": "loop",
+  "len": 32.0016,
+  "bars": 16,
+  "bar": 2.0001,
+  "bpm": 120.0
+ },
+ "clef_b": {
+  "kind": "loop",
+  "len": 23.9837,
+  "bars": 12,
+  "bar": 1.9986,
+  "bpm": 120.1
+ },
+ "boss_shared": {
+  "kind": "loop",
+  "len": 50.9461,
+  "bars": 32,
+  "bar": 1.5921,
+  "bpm": 150.7
+ },
+ "challenge_mode": {
+  "kind": "loop",
+  "len": 27.4269,
+  "bars": 16,
+  "bar": 1.7142,
+  "bpm": 140.0
+ },
+ "win_3star": {
+  "kind": "jingle",
+  "len": 6.19
+ },
+ "win_12star": {
+  "kind": "jingle",
+  "len": 2.802
+ },
+ "fail": {
+  "kind": "jingle",
+  "len": 3.462
+ },
+ "boss_defeat": {
+  "kind": "jingle",
+  "len": 5.447
+ },
+ "unlock_island": {
+  "kind": "jingle",
+  "len": 4.966
+ },
+ "new_skin": {
+  "kind": "jingle",
+  "len": 2.388
+ },
+ "new_record": {
+  "kind": "jingle",
+  "len": 2.995
+ }
+}
